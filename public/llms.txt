@@ -1,11 +1,11 @@
-# VPNTrinhHg (VPNTrinhHg3)
+# VPNTrinhHg (vpntrinhhg)
 
 > Dịch vụ VPN tốc độ cao, hỗ trợ đa nền tảng tối ưu TikTok, Facebook, Game và giải trí trực tuyến.
 
 ## Thông tin hệ thống
-- Website: https://vpntrinhhg3.pages.dev/
-- Hướng dẫn cài đặt & bài viết: https://vpntrinhhg3.pages.dev/
-- Sơ đồ website: https://vpntrinhhg3.pages.dev/sitemap.xml
+- Website: https://vpntrinhhg.pages.dev/
+- Hướng dẫn cài đặt & bài viết: https://vpntrinhhg.pages.dev/
+- Sơ đồ website: https://vpntrinhhg.pages.dev/sitemap.xml
 - Khả năng tương thích: iOS (Shadowrocket), Android (v2rayNG, Sing-box), Windows (v2rayN, Clash Verge), macOS (Clash Verge, Sing-box).
 - Giao thức hỗ trợ: Vless, Trojan, Shadowsocks, VMess.
 
