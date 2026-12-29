@@ -319,7 +319,7 @@ export const DICT = {
     qr_modal_title: 'Mã QR Link Sub #{idx}',
     qr_modal_close_aria: 'Đóng mã QR Link Sub',
     qr_modal_scan_hint: 'Dùng app VPN đã cài để quét mã',
-    qr_modal_site_hint: 'Mua VPN tại vpntrinhhg3.pages.dev',
+    qr_modal_site_hint: 'Mua VPN tại vpntrinhhg.pages.dev',
     qr_modal_countdown_label: 'Mã QR tự hủy sau:',
     qr_generating: 'Đang tạo mã QR bảo mật...',
     qr_lib_missing: 'Không tải được bộ tạo mã QR, vui lòng thử lại!',
