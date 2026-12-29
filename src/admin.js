@@ -97,8 +97,8 @@ const PDS = {
   2: "https://vpntrinhhg2.pages.dev",
   3: "https://vpntrinhhg3.pages.dev"
 };
-let PD = /pages\.dev$/.test(location.hostname) ? location.origin : PDS[3];
-const GH_REPO = "trinhhg/vpntrinhhg3";
+let PD = /pages\.dev$/.test(location.hostname) ? location.origin : PDS[1];
+const GH_REPO = "trinhhg/vpntrinhhg";
 const PKG_LIST = [["t1", "Gói 1 tháng - 60,000VND / ¥15.5 (100GB)", 30], ["t2", "Gói 1 tháng - 70,000VND / ¥18 (500GB)", 30], ["c1", "Gói 1 tháng - 80,000VND / ¥20.5 (1000GB)", 30], ["c2", "Gói Cao Cấp - 200,000VND / ¥50 (3000GB)", 30], ["c3", "Gói 1 Năm - 799,000VND / ¥199 (300GB/tháng)", 365], ["d1", "Không Giới Hạn - 200,000VND / ¥52 (200GB)", 0], ["d2", "Không Giới Hạn - 399,000VND / ¥102 (1000GB)", 0], ["d3", "Không Giới Hạn - 999,000VND / ¥256 (5000GB)", 0], ["o1", "[Giá cũ] Gói 1 tháng - 50,000VND / ¥12.5 (100GB)", 30], ["o2", "[Giá cũ] Gói 1 tháng - 60,000VND / ¥15 (500GB)", 30], ["o3", "[Giá cũ] Gói 1 tháng - 70,000VND / ¥17.5 (1000GB)", 30]];
 const TABS = [["t-ord", "fa-box", "Đơn hàng"], ["t-pkg", "fa-tags", "Bán hàng"], ["t-rev", "fa-chart-pie", "Doanh thu"], ["t-trans", "fa-file-invoice-dollar", "Đối soát"], ["t-check", "fa-clipboard-check", "Kiểm tra"], ["t-lnk", "fa-link", "Link Sub"], ["t-dead", "fa-ban", "Đã xóa"], ["t-mail", "fa-envelope", "Soạn mail"], ["t-cms", "fa-book", "H.Dẫn"], ["t-settings", "fa-cog", "Cài đặt"], ["t-more", "fa-ellipsis-h", "Thêm"]];
 // PKG_DB: giá hiện tại + giá cũ (o1/o2/o3) để nhận diện dữ liệu lịch sử — TUYỆT ĐỐI không quy đổi totalVnd của đơn cũ sang giá mới.
