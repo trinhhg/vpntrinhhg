@@ -4346,7 +4346,7 @@ function renderPaymentBox() {
     const ali = m === 'alipay';
     const fileName = ali ? 'alipay.jpg' : 'weixin.jpg';
     const staticQrSrc = staticQrPreloaded[m] || `/assets/qr/${fileName}`;
-    const devFallbackQr = `https://vpntrinhhg3.pages.dev/assets/qr/${fileName}`;
+    const devFallbackQr = `https://vpntrinhhg.pages.dev/assets/qr/${fileName}`;
     const pinFallbackQr = ali
       ? 'https://i.pinimg.com/736x/44/57/9d/44579dfb5241614ddc897a21ce34e233.jpg'
       : 'https://i.pinimg.com/736x/28/b2/95/28b29577c6229ec943e8e13afe241db3.jpg';
