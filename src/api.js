@@ -5,7 +5,7 @@
  */
 
 export const WORKER_URL = (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_WORKER_URL) || "https://vpntrinhhgworker.doicucden.workers.dev";
-
+ 
 export function getSiteKey() {
   return typeof location !== "undefined" ? location.hostname.replace(/\./g, "_") : "vpntrinhhg";
 }
