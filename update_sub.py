@@ -8,7 +8,7 @@ inbounds (mixed+tun), route rules đầy đủ, experimental cache+clash_api
 
 import os, requests, base64, urllib.parse, re, datetime, yaml, json, sys, time, asyncio, hashlib, socket, ssl
 
-WORKER_DOMAIN  = "https://vpn-api.doicucden.workers.dev"
+WORKER_DOMAIN  = "https://vpntrinhhgworker.doicucden.workers.dev"
 API_LINKS      = f"{WORKER_DOMAIN}/api/links"
 API_BATCH_PUSH = f"{WORKER_DOMAIN}/api/push_data_batch"
 
