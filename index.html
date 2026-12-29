@@ -1,825 +1,666 @@
+<!-- v1.1 — 2026-11-23 19:00 (UTC+7) — Bổ sung vuốt kéo xuống đóng modal (Vaul physics) trên mobile cho tất cả modal khách hàng & chuẩn hóa openWechatModal() -->
+<!-- v1.0 -2026-11-08 -->
 <!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>VPN Trinh Hg - Tốc độ & Bảo mật</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&display=swap');
-body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:#0f172a;overflow-x:hidden;}
-.glass-ui{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);}
-.view-section{display:none;animation:fadeUp .4s ease-out forwards;}
-.view-section.active{display:block;}
-@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-.portal-tab-content{display:none;animation:fadeUp .3s ease forwards;}
-.portal-tab-content.active{display:block;}
-details>summary{list-style:none;}
-details>summary::-webkit-details-marker{display:none;}
-@keyframes borderPulse{0%{border-color:#fde047;box-shadow:0 0 0 0 rgba(253,224,71,.7)}70%{border-color:#eab308;box-shadow:0 0 0 10px rgba(253,224,71,0)}100%{border-color:#fde047;box-shadow:0 0 0 0 rgba(253,224,71,0)}}
-.highlight-copy{animation:borderPulse 2s infinite;background:#fef08a;color:#713f12;}
-@keyframes btnHeartbeatPulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6);transform:scale(1)}50%{box-shadow:0 0 0 12px rgba(22,163,74,0);transform:scale(1.02)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0);transform:scale(1)}}
-.btn-heartbeat{animation:btnHeartbeatPulse 1.5s infinite;}
-.pkg-filters::-webkit-scrollbar{height:0}
-.pkg-filters{scrollbar-width:none;}
-#mainNav{transition:transform .3s ease-in-out;box-shadow:0 4px 20px -10px rgba(0,0,0,.1);}
-.nav-hidden{transform:translateY(-100%);}
-.desktop-tab-btn.active{background:#4f46e5;color:white!important;box-shadow:0 4px 15px rgba(79,70,229,.3);}
-.mobile-tab-btn.active{color:#4f46e5;background:#e0e7ff;}
-#guideText{white-space:pre-wrap;word-wrap:break-word;}
-</style>
-</head>
-<body class="min-h-screen flex flex-col w-full overflow-x-hidden">
-<div id="toastContainer" class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 pointer-events-none"></div>
- 
-<div id="floatingSocials" class="fixed bottom-24 md:bottom-6 right-4 md:right-6 flex flex-col gap-3 z-40 transition-all duration-300">
-  <a href="https://www.facebook.com/trinh.hg.57" target="_blank" class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition animate-bounce" style="animation-delay:.1s"><i class="fab fa-facebook-messenger"></i></a>
-  <a href="https://zalo.me/0917678211" target="_blank" class="w-12 h-12 bg-[#0068ff] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition animate-bounce"><span class="font-bold text-[14px]">Zalo</span></a>
-</div>
- 
-<nav id="mainNav" class="glass-ui fixed top-0 w-full z-[70] border-b border-slate-200 py-3">
-  <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row gap-3 md:items-center justify-between">
-    <div class="flex justify-between items-center w-full md:w-auto shrink-0">
-      <div class="font-extrabold text-xl md:text-2xl tracking-tighter cursor-pointer text-indigo-700" onclick="logout()">
-        <span data-i18n="brand">VPN Trinh Hg</span>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>VPNTrinhHg – Dịch vụ VPN tốc độ cao iOS, Android, PC</title>
+    <meta name="description" content="VPNTrinhHg cung cấp kết nối VPN tốc độ cao, ổn định cho iOS, Android, Windows, macOS. Hỗ trợ Shadowrocket, Hiddify, FlClash, v2rayN, tối ưu TikTok mượt mà.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://vpntrinhhg3.pages.dev/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VPNTrinhHg">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:url" content="https://vpntrinhhg3.pages.dev/">
+    <meta property="og:title" content="VPNTrinhHg – Dịch vụ VPN tốc độ cao iOS, Android, PC">
+    <meta property="og:description" content="VPNTrinhHg cung cấp kết nối VPN tốc độ cao, ổn định cho iOS, Android, Windows, macOS. Hỗ trợ Shadowrocket, Hiddify, FlClash, v2rayN, tối ưu TikTok mượt mà.">
+    <meta property="og:image" content="https://vpntrinhhg3.pages.dev/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="VPNTrinhHg - Dịch vụ VPN tốc độ cao đa nền tảng">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VPNTrinhHg – Dịch vụ VPN tốc độ cao iOS, Android, PC">
+    <meta name="twitter:description" content="VPNTrinhHg cung cấp kết nối VPN tốc độ cao, ổn định cho iOS, Android, Windows, macOS. Hỗ trợ Shadowrocket, Hiddify, FlClash, v2rayN, tối ưu TikTok mượt mà.">
+    <meta name="twitter:image" content="https://vpntrinhhg3.pages.dev/og-cover.png">
+    <script id="seoJsonLd" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://vpntrinhhg3.pages.dev/#organization",
+            "name": "VPNTrinhHg",
+            "url": "https://vpntrinhhg3.pages.dev/",
+            "logo": "https://vpntrinhhg3.pages.dev/icon-512.png",
+            "description": "Dịch vụ VPN tốc độ cao & đa nền tảng tối ưu TikTok, Facebook, YouTube, công việc và giải trí trực tuyến."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://vpntrinhhg3.pages.dev/#website",
+            "url": "https://vpntrinhhg3.pages.dev/",
+            "name": "VPNTrinhHg",
+            "inLanguage": "vi",
+            "publisher": {
+              "@id": "https://vpntrinhhg3.pages.dev/#organization"
+            }
+          },
+          {
+            "@type": "Product",
+            "@id": "https://vpntrinhhg3.pages.dev/#vpn-service",
+            "name": "Gói dịch vụ VPNTrinhHg tốc độ cao",
+            "description": "Kết nối VPN đa nền tảng cho iOS, Android, Windows, macOS qua Shadowrocket, Hiddify, FlClash, Karing, v2rayN.",
+            "brand": {
+              "@id": "https://vpntrinhhg3.pages.dev/#organization"
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Gói 1 tháng (100GB / 1 thiết bị)",
+                "price": "60000",
+                "priceCurrency": "VND",
+                "availability": "https://schema.org/InStock",
+                "url": "https://vpntrinhhg3.pages.dev/"
+              },
+              {
+                "@type": "Offer",
+                "name": "Gói 1 tháng (500GB / 3 thiết bị)",
+                "price": "70000",
+                "priceCurrency": "VND",
+                "availability": "https://schema.org/InStock",
+                "url": "https://vpntrinhhg3.pages.dev/"
+              },
+              {
+                "@type": "Offer",
+                "name": "Gói 1 tháng (1000GB / Không giới hạn thiết bị)",
+                "price": "80000",
+                "priceCurrency": "VND",
+                "availability": "https://schema.org/InStock",
+                "url": "https://vpntrinhhg3.pages.dev/"
+              },
+              {
+                "@type": "Offer",
+                "name": "Gói Cao Cấp (3000GB / Không giới hạn thiết bị)",
+                "price": "200000",
+                "priceCurrency": "VND",
+                "availability": "https://schema.org/InStock",
+                "url": "https://vpntrinhhg3.pages.dev/"
+              },
+              {
+                "@type": "Offer",
+                "name": "Gói 1 Năm (300GB/tháng / Không giới hạn thiết bị)",
+                "price": "799000",
+                "priceCurrency": "VND",
+                "availability": "https://schema.org/InStock",
+                "url": "https://vpntrinhhg3.pages.dev/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://vpntrinhhg3.pages.dev/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Làm sao lấy Link cài đặt?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nhập Mã đơn hàng (DH...) vào thanh tìm kiếm trên cùng hoặc mở trực tiếp đường dẫn /portal/order/DH... trong email kích hoạt."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "VPN hỗ trợ những app nào?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "TikTok, Facebook, Messenger, Instagram, Telegram, Zalo, YouTube... Hỗ trợ ứng dụng Shadowrocket, Hiddify, FlClash, Karing, v2rayN."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Có những phương thức thanh toán nào?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ngân hàng VN (VietQR tự động 24/24), Alipay, Weixin."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Đổi máy có dùng tiếp được không?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Có. Bạn chỉ cần tra cứu lại Mã Đơn trên website để lấy link hoặc quét mã QR cài đặt lại."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="stylesheet" href="/src/customer.css">
+    <style>
+      :where(.hidden) { display: none; }
+      :where(.view-section:not(.active)), :where(.portal-tab-content:not(.active)) { display: none; }
+      html { background: #f8fafc; color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      html.dark { background: #000000; color: #e2e8f0; }
+      html.portal-boot-route #view-store { display: none !important; }
+      html.portal-boot-route #view-portal { display: block !important; animation: none !important; opacity: 1 !important; }
+      html.portal-boot-route #portalContentLoading { display: flex !important; }
+    </style>
+    <script>
+      try {
+        localStorage.removeItem('vpn_portal_session_24h');
+        localStorage.removeItem('vpn_portal_last_order');
+      } catch (e) {}
+      try {
+        const pMatch = String(location.pathname || '').match(/^\/?(?:portal\/order\/)?(DH[A-Za-z0-9_-]{6,25})(?:\/|$)/i);
+        if (pMatch && pMatch[1]) {
+          document.documentElement.classList.add('portal-boot-route');
+          window.__BOOT_PORTAL_OID__ = pMatch[1].replace(/[-_.\s]/g, '').toUpperCase();
+        }
+      } catch (e) {}
+      try {
+        const t = localStorage.getItem('vpn_theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col w-full overflow-x-hidden bg-slate-50 dark:bg-black text-slate-800 dark:text-slate-200 transition-colors duration-300">
+    <a href="#mainContent" class="skip-link" data-i18n="skip_to_main">Bỏ qua tới nội dung chính</a>
+    <!-- 4 BONG BÓNG HỖ TRỢ TRÊN MÁY TÍNH -->
+    <div id="floatingSocials" class="hidden md:flex fixed bottom-6 right-6 z-50 flex-col gap-3 transition-all duration-300"><button type="button" onclick="openWechatModal()" aria-label="Mở mã WeChat hỗ trợ" title="WeChat Hỗ trợ" data-i18n-aria="wechat_open_aria" data-i18n-title="wechat_support" class="w-12 h-12 bg-wechat text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition animate-bounce"><i class="fab fa-weixin" aria-hidden="true"></i></button> <a href="https://t.me/hoaian57" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Telegram" data-i18n-aria="tele_contact_aria" title="Telegram" class="w-12 h-12 bg-tele text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition animate-bounce" style="animation-delay:.1s"><i class="fab fa-telegram-plane" aria-hidden="true"></i></a> <a href="https://www.facebook.com/trinh.hg.57" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Facebook Messenger" data-i18n-aria="mess_contact_aria" title="Messenger" class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition animate-bounce" style="animation-delay:.2s"><i class="fab fa-facebook-messenger" aria-hidden="true"></i></a> <a href="https://zalo.me/0917678211" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Zalo" data-i18n-aria="zalo_contact_aria" title="Zalo" class="w-12 h-12 bg-[#0068ff] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition animate-bounce" style="animation-delay:.3s"><span class="font-bold text-[14px]">Zalo</span></a></div>
+    <!-- MODAL ĐĂNG NHẬP PORTAL BẰNG MÃ ĐƠN HÀNG DH (LAYER z-[99900] - DƯỚI TOAST) -->
+    <div id="guideAuthModal" class="hidden fixed inset-0 z-[99900] bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm transition-all" onclick="closeGuideAuthModal()">
+      <div class="bg-white dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/10 p-6 md:p-8 rounded-3xl text-center max-w-md w-full shadow-2xl relative" onclick="event.stopPropagation()">
+        <button type="button" onclick="closeGuideAuthModal()" title="Đóng" aria-label="Đóng hộp thoại truy cập cổng đơn hàng" data-i18n-title="close" data-i18n-aria="guide_auth_close_aria" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition"> <i class="fas fa-times text-sm" aria-hidden="true"></i> </button>
+        <div class="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/40 rounded-2xl flex items-center justify-center mx-auto mb-4 text-indigo-600 dark:text-indigo-400 text-2xl shadow-inner"><i class="fas fa-shield-halved"></i></div>
+        <h3 class="font-extrabold text-lg md:text-xl text-slate-800 dark:text-slate-100 mb-1" data-i18n="guide_auth_title">Truy cập Cổng Đơn Hàng</h3>
+        <p id="guideAuthArtTitle" class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 mb-2"></p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5 leading-relaxed" data-i18n-html="guide_auth_desc">Nhập <b>Mã đơn hàng (DH...)</b> của bạn để xem thông tin đơn hàng &amp; lấy Link Subscription.</p>
+        <form onsubmit="submitGuideAuth(event)" class="space-y-3"><input type="text" id="guideAuthInput" name="vpn_portal_no_autofill_auth" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" data-lpignore="true" required placeholder="Nhập Mã đơn hàng (VD: DH7A92K5M3PQ)..." data-i18n-placeholder="guide_auth_placeholder" class="w-full bg-slate-50 dark:bg-black border-2 border-indigo-100 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-center font-mono font-bold text-slate-800 dark:text-white uppercase outline-none focus:border-indigo-500 transition"> <button type="submit" id="btnGuideAuthSubmit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3.5 rounded-xl text-xs md:text-sm uppercase transition shadow-md"> <i class="fas fa-unlock-keyhole mr-1.5"></i><span data-i18n="guide_auth_submit">MỞ CỔNG ĐƠN HÀNG</span> </button></form>
       </div>
-      <select id="langSelectMobile" onchange="changeLanguage(this.value)" class="md:hidden bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-lg px-2 py-1.5 text-xs font-bold outline-none">
-        <option value="vi">🇻🇳 VN</option><option value="en">🇬🇧 EN</option><option value="zh">🇨🇳 CN</option>
-      </select>
     </div>
-    <div class="flex-1 flex w-full items-center justify-center" id="centerNavContainer">
-      <div id="searchAndTabsWrapper" class="flex w-full items-center justify-center max-w-2xl gap-4">
-        <div class="flex-1 relative shadow-sm">
-          <input type="text" id="loginInput" onkeyup="if(event.key==='Enter')login()"
-            class="w-full bg-white border-2 border-indigo-100 rounded-full pl-5 pr-12 py-2.5 text-sm outline-none font-bold text-slate-700 focus:border-indigo-400 transition"
-            placeholder="Nhập Mã Đơn hoặc Email..." data-i18n-placeholder="search_placeholder">
-          <button onclick="login()" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 bg-indigo-600 rounded-full text-white hover:bg-indigo-700 flex items-center justify-center"><i class="fas fa-search text-xs"></i></button>
-        </div>
-        <div id="desktopPortalNav" class="max-md:hidden hidden items-center gap-2 shrink-0 opacity-0 w-0 overflow-hidden whitespace-nowrap transition-all duration-500">
-          <button onclick="switchPortalTab('p-home')" class="btn-nav-p-home desktop-tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center"><i class="fas fa-tv mr-2"></i><span data-i18n="tab_p_home">Trang chủ</span></button>
-          <button onclick="switchPortalTab('p-store')" class="btn-nav-p-store desktop-tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center"><i class="fas fa-shopping-cart mr-2"></i><span data-i18n="tab_p_store">Cửa hàng</span></button>
-          <button onclick="switchPortalTab('p-guide')" class="btn-nav-p-guide desktop-tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center"><i class="fas fa-book mr-2"></i><span data-i18n="tab_p_guide">Hướng dẫn</span></button>
+    <!-- MODAL XÁC MINH EMAIL KHI Ô LINK SUB BẬT KIỂM TRA (LAYER z-[99900] - DƯỚI TOAST z-[999999]) -->
+    <div id="emailVerifyModal" class="hidden fixed inset-0 z-[99900] bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm transition-all" onclick="closeEmailVerifyModal()">
+      <div class="bg-white dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/10 p-6 md:p-8 rounded-3xl text-center max-w-md w-full shadow-2xl relative" onclick="event.stopPropagation()">
+        <button type="button" onclick="closeEmailVerifyModal()" title="Đóng" aria-label="Đóng hộp thoại xác minh email" data-i18n-title="close" data-i18n-aria="email_verify_close_aria" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition"> <i class="fas fa-times text-sm" aria-hidden="true"></i> </button>
+        <div class="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/40 rounded-2xl flex items-center justify-center mx-auto mb-4 text-indigo-600 dark:text-indigo-400 text-2xl shadow-inner"><i class="fas fa-envelope-circle-check"></i></div>
+        <h3 class="font-extrabold text-lg md:text-xl text-slate-800 dark:text-slate-100 mb-1" data-i18n="email_verify_title">Xác minh email</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5 leading-relaxed" data-i18n="email_verify_desc">Nhập email đã dùng khi mua đơn hàng để tiếp tục.</p>
+        <form onsubmit="submitEmailVerifyModal(event)" class="space-y-3"><input type="email" id="emailVerifyInput" name="vpn_portal_verify_email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required placeholder="Nhập email mua hàng..." data-i18n-placeholder="email_verify_placeholder" class="w-full bg-slate-50 dark:bg-black border-2 border-indigo-100 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-center font-bold text-slate-800 dark:text-white outline-none focus:border-indigo-500 transition"> <button type="submit" id="btnEmailVerifySubmit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3.5 rounded-xl text-xs md:text-sm uppercase transition shadow-md"> <i class="fas fa-check-circle mr-1.5"></i><span data-i18n-html="email_verify_submit">Xác minh &amp; Tiếp tục</span> </button></form>
+      </div>
+    </div>
+    <!-- MODAL NHẬP 1 CHẠM SAU KHI XÁC MINH EMAIL (LAYER z-[99900] - DƯỚI TOAST z-[999999]) -->
+    <div id="appImportModal" class="hidden fixed inset-0 z-[99900] bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm transition-all" onclick="closeAppImportModal()">
+      <div class="bg-white dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/10 p-6 md:p-8 rounded-3xl text-center max-w-md w-full shadow-2xl relative" onclick="event.stopPropagation()">
+        <button type="button" onclick="closeAppImportModal()" title="Đóng" aria-label="Đóng hộp thoại nhập vào ứng dụng" data-i18n-title="close" data-i18n-aria="app_import_close_aria" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition"> <i class="fas fa-times text-sm" aria-hidden="true"></i> </button>
+        <div class="w-14 h-14 bg-emerald-100 dark:bg-emerald-900/40 rounded-2xl flex items-center justify-center mx-auto mb-4 text-emerald-600 dark:text-emerald-400 text-2xl shadow-inner"><i class="fas fa-circle-check"></i></div>
+        <h3 id="appImportModalTitle" class="font-extrabold text-lg md:text-xl text-slate-800 dark:text-slate-100 mb-1.5" data-i18n="app_import_title">Xác minh thành công!</h3>
+        <p id="appImportModalDesc" class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mb-5 leading-relaxed" data-i18n="app_import_desc_default">Bấm nút bên dưới để mở ứng dụng và tự động thêm link VPN.</p>
+        <div class="space-y-2.5">
+          <a id="appImportModalAction" href="#" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3.5 px-4 rounded-xl text-xs md:text-sm uppercase transition shadow-md active:scale-95" data-i18n="app_import_btn_default">Nhập vào ứng dụng ngay</a>
+          <button type="button" onclick="closeAppImportModal()" class="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold py-3 rounded-xl text-xs transition" data-i18n="close">Đóng</button>
         </div>
       </div>
     </div>
-    <div class="hidden md:flex items-center gap-3 shrink-0">
-      <select id="langSelectDesktop" onchange="changeLanguage(this.value)" class="bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-xl px-3 py-2 text-sm font-bold outline-none">
-        <option value="vi">VN - Tiếng Việt</option><option value="en">EN - English</option><option value="zh">CN - 中文</option>
-      </select>
-      <div id="userMenu" class="hidden">
-        <button onclick="logout()" class="text-sm bg-red-50 text-red-600 font-bold px-4 py-2 rounded-xl hover:bg-red-100 transition"><i class="fas fa-sign-out-alt mr-1"></i><span data-i18n="btn_logout">Thoát</span></button>
-      </div>
-    </div>
-  </div>
-</nav>
-<div class="h-[110px] md:h-[80px]"></div>
- 
-<div id="mobileNavWrapper" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60]">
-  <div class="md:hidden bg-white/95 backdrop-blur-md shadow-lg rounded-full px-3 py-1.5 flex gap-2 border border-slate-200">
-    <button onclick="switchPortalTab('p-home')" class="btn-nav-p-home mobile-tab-btn active flex items-center justify-center text-slate-500 w-10 h-10 rounded-full transition"><i class="fas fa-tv text-lg"></i></button>
-    <button onclick="switchPortalTab('p-store')" class="btn-nav-p-store mobile-tab-btn flex items-center justify-center text-slate-500 w-10 h-10 rounded-full transition"><i class="fas fa-shopping-cart text-lg"></i></button>
-    <button onclick="switchPortalTab('p-guide')" class="btn-nav-p-guide mobile-tab-btn flex items-center justify-center text-slate-500 w-10 h-10 rounded-full transition"><i class="fas fa-book text-lg"></i></button>
-  </div>
-</div>
- 
-<main class="flex-grow z-10 px-2 md:px-4 py-4 md:py-6 max-w-7xl mx-auto w-full overflow-x-hidden">
- 
-  <div id="view-portal" class="view-section mb-20 w-full">
-    <div id="p-home" class="portal-tab-content active w-full">
-      <div class="bg-white p-4 md:p-8 rounded-3xl mb-8 shadow-sm border border-slate-200 w-full overflow-hidden">
-        <div id="portalContentPending" class="hidden bg-yellow-50 border border-yellow-200 p-6 rounded-xl flex flex-col items-center text-center mb-6">
-          <i class="fas fa-hourglass-half text-3xl text-yellow-500 mb-3"></i>
-          <h4 class="font-extrabold text-yellow-800 text-sm md:text-lg" data-i18n="pending_title">Đơn hàng đang chờ Admin duyệt</h4>
-          <p class="text-yellow-700 text-xs mt-1">Vui lòng quay lại sau ít phút hoặc nhắn tin cho Admin.</p>
-          <a href="https://zalo.me/0917678211" target="_blank" class="mt-4 bg-[#0068ff] text-white font-bold py-2.5 px-6 rounded-xl flex items-center gap-2 text-sm"><i class="fas fa-comment-dots"></i>Nhắn Zalo Admin</a>
-        </div>
-        
-        <div id="portalContentSuccess" class="hidden w-full">
-          <div class="mb-4 text-center">
-             <p class="text-red-600 font-black text-[11px] md:text-sm animate-pulse bg-red-50 py-2 px-4 rounded-lg inline-block border border-red-200">⚠️ Bắt buộc giữ bí mật Email và Mã đơn hàng để tránh kẻ gian lợi dụng.</p>
+    <!-- MODAL HƯỚNG DẪN CÀI ĐẶT ỨNG DỤNG PWA (LAYER z-[99900] - DƯỚI TOAST) -->
+    <div id="pwaInstallGuideModal" class="hidden fixed inset-0 z-[99900] bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm transition-all" onclick="closePwaInstallGuideModal()">
+      <div class="bg-white dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/10 p-6 md:p-7 rounded-3xl max-w-md w-full shadow-2xl relative text-left" onclick="event.stopPropagation()">
+        <button type="button" onclick="closePwaInstallGuideModal()" title="Đóng" aria-label="Đóng hướng dẫn cài ứng dụng" data-i18n-title="close" data-i18n-aria="pwa_modal_close_aria" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition"> <i class="fas fa-times text-sm" aria-hidden="true"></i> </button>
+        <div class="flex items-center gap-3 mb-4">
+          <img src="/icon-192.png" alt="VPNTrinhHg" width="48" height="48" class="w-12 h-12 rounded-2xl shadow-md border border-slate-200 dark:border-white/10">
+          <div>
+            <h3 class="font-extrabold text-base md:text-lg text-slate-800 dark:text-white" data-i18n="pwa_modal_title">Cài đặt ứng dụng VPNTrinhHg</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n-html="pwa_modal_subtitle">Mở nhanh từ màn hình chính &amp; tra cứu đơn tiện lợi</p>
           </div>
-          
-          <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl p-3 md:p-4 mb-4 shadow-sm gap-2">
-            <div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
-              <span class="bg-slate-100 text-slate-500 font-bold px-2 py-1 rounded text-[10px] md:text-xs shrink-0" data-i18n="order_id_label">Mã đơn</span>
-              <span class="font-mono font-extrabold text-indigo-600 text-[10px] md:text-sm truncate" id="displayOrderId"></span>
-            </div>
-            <button id="btnRequestData" onclick="requestDataCheck()" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold px-2.5 md:px-4 py-2 rounded-lg text-[10px] md:text-sm hover:scale-105 transition shadow-md flex items-center shrink-0 btn-heartbeat outline-none whitespace-nowrap">
-              <i class="fas fa-chart-pie mr-1 md:mr-1.5"></i><span data-i18n="btn_check_data">Kiểm tra dung lượng</span>
+        </div>
+        <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#111111] border border-slate-200 dark:border-white/10 space-y-1.5">
+            <div class="font-extrabold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5"><i class="fab fa-apple text-sm"></i><span data-i18n="pwa_ios_title">Trên iPhone / iPad (Safari):</span></div>
+            <p class="leading-relaxed" data-i18n-html="pwa_ios_steps">1. Bấm nút <b>Chia sẻ (Share <i class="fas fa-arrow-up-from-bracket"></i>)</b> ở thanh công cụ dưới đáy trình duyệt.<br>2. Cuộn xuống và chọn <b>"Thêm vào MH chính" (Add to Home Screen)</b>.<br>3. Bấm <b>Thêm (Add)</b> ở góc phải trên cùng.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#111111] border border-slate-200 dark:border-white/10 space-y-1.5">
+            <div class="font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5"><i class="fab fa-android text-sm"></i><span data-i18n="pwa_android_title">Trên Android / Máy tính (Chrome, Edge):</span></div>
+            <p class="leading-relaxed" data-i18n-html="pwa_android_steps">1. Bấm biểu tượng <b>Menu (⋮)</b> ở góc phải trình duyệt.<br>2. Chọn <b>"Cài đặt ứng dụng" (Install app)</b> hoặc <b>"Thêm vào màn hình chính"</b>.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePwaInstallGuideModal()" class="mt-5 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl text-xs uppercase transition" data-i18n="understood">Đã hiểu</button>
+      </div>
+    </div>
+    <!-- MODAL WECHAT (LAYER z-[99900] - DƯỚI TOAST) -->
+    <div id="wechatModal" class="hidden fixed inset-0 z-[99900] bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm transition-all" onclick="closeWechatModal()">
+      <div class="bg-white dark:bg-[#0a0a0a] border dark:border-white/10 p-6 rounded-3xl text-center max-w-sm w-full shadow-2xl relative" onclick="event.stopPropagation()">
+        <button type="button" onclick="closeWechatModal()" title="Đóng" aria-label="Đóng mã WeChat" data-i18n-title="close" data-i18n-aria="wechat_close_aria" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition"> <i class="fas fa-times text-sm" aria-hidden="true"></i> </button>
+        <h3 class="font-extrabold text-xl text-slate-800 dark:text-slate-100 mb-2" data-i18n="wechat_support">WeChat Hỗ trợ</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4" data-i18n="wechat_desc">Lưu ảnh hoặc dùng chức năng quét mã của WeChat để thêm Admin.</p>
+        <div class="bg-slate-50 dark:bg-[#111111] p-2 rounded-2xl mb-4 border border-slate-200 dark:border-white/10 shadow-inner overflow-hidden flex justify-center"><img src="https://i.pinimg.com/736x/93/29/1e/93291e3f736f05f2f5722ecbcb7ca428.jpg" alt="Mã QR WeChat hỗ trợ VPNTrinhHg" width="250" height="250" loading="lazy" referrerpolicy="no-referrer" class="max-w-[250px] w-full h-auto rounded-xl object-contain"></div>
+        <button onclick="closeWechatModal()" class="w-full bg-slate-800 dark:bg-slate-700 text-white font-bold py-3 rounded-xl hover:bg-slate-900 dark:hover:bg-slate-600 transition" data-i18n="btn_close_panel">ĐÓNG BẢNG NÀY</button>
+      </div>
+    </div>
+    <!-- MODAL MÃ QR LINK SUB CHUẨN VIP THEO GIAO DIỆN APP VPN -->
+    <div id="qrSubModal" class="hidden fixed inset-0 z-[90000] bg-black/75 flex items-center justify-center p-4 transition-all" onclick="closeQrModal()">
+      <div class="bg-white dark:bg-[#1a1d24] border border-slate-100 dark:border-white/10 p-7 md:p-8 rounded-[32px] text-center max-w-[360px] w-full shadow-2xl relative" onclick="event.stopPropagation()">
+        <button type="button" onclick="closeQrModal()" title="Đóng" aria-label="Đóng mã QR Link Sub" data-i18n-title="close" data-i18n-aria="qr_modal_close_aria" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center transition"> <i class="fas fa-times text-sm" aria-hidden="true"></i> </button> <!-- Tiêu đề & Thông tin hướng dẫn quét -->
+        <div class="mb-4">
+          <h3 id="qrSubModalTitle" class="text-2xl font-black text-slate-800 dark:text-white tracking-tight mb-1">Mã QR Link Sub #1</h3>
+          <p class="text-xs md:text-sm font-bold text-slate-500 dark:text-slate-400 mb-1" data-i18n="qr_modal_scan_hint">Dùng app VPN đã cài để quét mã</p>
+          <p class="text-xs md:text-sm font-bold text-indigo-600 dark:text-indigo-400" data-i18n="qr_modal_site_hint">Mua VPN tại vpntrinhhg3.pages.dev</p>
+          <p class="text-xs md:text-sm font-bold text-emerald-600 dark:text-emerald-400">Zalo: 0917678211</p>
+        </div>
+        <!-- Khung QR trắng sắc nét bo viền nhẹ -->
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm flex justify-center items-center mx-auto w-[220px] h-[220px]" id="qrCanvasBox" translate="no"></div>
+        <!-- Đếm ngược tự hủy & Thanh tiến trình tím -->
+        <div class="mt-4 space-y-2">
+          <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold px-1"><span class="text-slate-600 dark:text-slate-300" data-i18n="qr_modal_countdown_label">Mã QR tự hủy sau:</span> <span id="qrCountdownText" class="text-indigo-600 dark:text-indigo-400 font-mono text-sm font-black" translate="no">36s</span></div>
+          <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+            <div id="qrProgressBar" class="bg-gradient-to-r from-indigo-500 to-purple-600 h-full w-full transition-all duration-1000 ease-linear rounded-full" style="width:100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- HEADER THỐNG NHẤT: THANH THÔNG BÁO ĐẦU TRANG + NAVIGATION BAR -->
+    <header id="siteTopHeader" class="fixed top-0 inset-x-0 z-[70] flex flex-col transition-transform duration-300">
+      <div id="topNoticeBar" class="hidden top-notice-bar relative w-full overflow-hidden border-b transition-colors duration-200" role="region" aria-label="Thông báo hệ thống" data-i18n-aria="top_notice_region_aria">
+        <div id="topNoticeFxLayer" class="tn-fx-layer" aria-hidden="true"></div>
+        <!-- Chế độ chuẩn: 1 hàng 2 bên trên Desktop, 2 hàng gọn trên Mobile -->
+        <div id="topNoticeStandardWrap" class="relative z-[2] w-full pl-3 pr-10 sm:px-6 min-h-[42px] py-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4">
+          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 sm:flex-1">
+            <span id="topNoticeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.06em] shrink-0 leading-none">
+              <i id="topNoticeBadgeIcon" class="fas fa-bolt text-[9px]" aria-hidden="true"></i>
+              <span id="topNoticeBadgeLabel" data-i18n="top_notice_badge_promo">Ưu đãi</span>
+            </span>
+            <span id="topNoticeHeadline" class="text-[12px] sm:text-[13.5px] font-bold tracking-[-0.01em] truncate leading-snug min-w-0 flex-1"></span>
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-2.5 shrink-0">
+            <div id="topNoticeCountdown" class="hidden tn-cd-wrap shrink-0" translate="no" aria-label="Đếm ngược"></div>
+            <a id="topNoticeCta" href="#packages" class="hidden group inline-flex items-center gap-1.5 h-6 sm:h-7 px-2.5 sm:px-3 rounded-full text-[11px] sm:text-[11.5px] font-extrabold whitespace-nowrap transition active:scale-95">
+              <span id="topNoticeCtaText" data-i18n="top_notice_cta_default">Xem ngay</span>
+              <i class="fas fa-arrow-right text-[9px] transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+            </a>
+            <button type="button" id="topNoticeCloseBtn" onclick="dismissTopNoticeBar()" title="Đóng thông báo" aria-label="Đóng thông báo" data-i18n-title="top_notice_close_aria" data-i18n-aria="top_notice_close_aria" class="tn-close-btn tn-close-dark absolute top-1.5 right-2 sm:static">
+              <i class="fas fa-xmark text-[11px]" aria-hidden="true"></i>
             </button>
           </div>
-          
-          <div class="bg-green-50 border-2 border-dashed border-green-500 p-4 md:p-6 rounded-2xl w-full space-y-4">
-            
-            <div class="w-full">
-              <h3 class="text-green-700 font-extrabold mb-2 text-xs md:text-sm"><i class="fas fa-link mr-1"></i>Link Subscription URL:</h3>
-              <div class="flex flex-col sm:flex-row gap-2 w-full items-stretch">
-                <input type="text" id="subLink1" readonly class="w-full sm:flex-1 bg-white border border-slate-200 text-green-600 p-2.5 md:p-3 font-mono font-bold text-[10px] md:text-sm outline-none rounded-xl" onclick="this.select()">
-                <button onclick="copyToClipboard('subLink1',true)" class="shrink-0 w-full sm:w-[120px] bg-green-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs md:text-sm hover:bg-green-700 transition flex items-center justify-center"><i class="fas fa-copy mr-1"></i>COPY</button>
+        </div>
+        <!-- Chế độ Full-Bleed chạy chữ ngang vô hạn (Marquee Ticker) -->
+        <div id="topNoticeMarqueeWrap" class="hidden relative z-[2] w-full min-h-[38px] py-1.5 pl-3 pr-2 sm:px-4 flex items-center gap-2.5 sm:gap-3">
+          <div id="topNoticeMarqueeViewport" class="tn-marquee-viewport"></div>
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a id="topNoticeMarqueeCta" href="#packages" class="hidden group inline-flex items-center gap-1 h-6 px-2.5 rounded-full text-[11px] font-extrabold whitespace-nowrap transition active:scale-95">
+              <span id="topNoticeMarqueeCtaText" data-i18n="top_notice_cta_default">Xem ngay</span>
+              <i class="fas fa-arrow-right text-[8.5px] transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+            </a>
+            <button type="button" id="topNoticeMarqueeCloseBtn" onclick="dismissTopNoticeBar()" title="Đóng thông báo" aria-label="Đóng thông báo" data-i18n-title="top_notice_close_aria" data-i18n-aria="top_notice_close_aria" class="tn-close-btn tn-close-dark">
+              <i class="fas fa-xmark text-[11px]" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <nav id="mainNav" class="w-full border-b border-slate-200 dark:border-white/10 bg-white/95 dark:bg-black/90 backdrop-blur-md py-2.5 md:py-3 transition-colors duration-300">
+        <div class="max-w-[1400px] mx-auto px-3 md:px-4 w-full flex flex-col md:flex-row items-center justify-between gap-2.5 md:gap-3">
+          <div class="flex items-center justify-between w-full md:w-auto shrink-0">
+            <button type="button" class="font-extrabold text-xl md:text-2xl tracking-tighter cursor-pointer text-indigo-700 dark:text-indigo-400 select-none flex items-center gap-1.5 bg-transparent border-0 p-0 text-left" onclick="handleBrandLogoClick()"><span data-i18n="brand">VPNTrinhHg</span></button>
+            <div class="flex md:hidden items-center gap-1.5">
+              <select id="langSelectMobile" onchange="changeLanguage(this.value)" class="hidden" aria-label="Ngôn ngữ" data-i18n-aria="lang_label">
+                <option value="vi">Tiếng Việt</option>
+                <option value="en">English</option>
+                <option value="zh">中文</option>
+              </select>
+              <!-- Dropdown ngôn ngữ Mobile có Cờ SVG -->
+              <div class="relative" translate="no">
+                <button type="button" onclick="toggleLangMenu('mobile', event)" id="langBtnMobile" aria-label="Chọn ngôn ngữ" title="Ngôn ngữ" data-i18n-aria="lang_choose_aria" data-i18n-title="lang_label" class="h-8 bg-indigo-50 dark:bg-[#0a0a0a] text-indigo-700 dark:text-white border border-indigo-100 dark:border-white/10 rounded-full px-2 text-[11px] font-bold flex items-center gap-1 outline-none shrink-0"></button>
+                <div id="langMenuMobile" class="hidden absolute right-0 mt-1.5 w-36 bg-white dark:bg-[#14151a] border border-slate-200 dark:border-white/15 rounded-xl shadow-xl py-1 z-[100]"><button type="button" onclick="pickLangOption('vi')" class="w-full px-3 py-2 text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-white/10 flex items-center gap-2"><img src="https://flagcdn.com/w40/vn.png" alt="VN" width="16" height="12" class="w-4 h-3 object-cover rounded-[2px]"><span>Tiếng Việt</span></button> <button type="button" onclick="pickLangOption('en')" class="w-full px-3 py-2 text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-white/10 flex items-center gap-2"><img src="https://flagcdn.com/w40/gb.png" alt="EN" width="16" height="12" class="w-4 h-3 object-cover rounded-[2px]"><span>English</span></button> <button type="button" onclick="pickLangOption('zh')" class="w-full px-3 py-2 text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-white/10 flex items-center gap-2"><img src="https://flagcdn.com/w40/cn.png" alt="ZH" width="16" height="12" class="w-4 h-3 object-cover rounded-[2px]"><span>中文</span></button></div>
               </div>
+              <button type="button" id="pwaHeaderBtnMobile" onclick="triggerPwaInstall()" title="Cài ứng dụng" aria-label="Cài ứng dụng" data-i18n-title="install_app_title" data-i18n-aria="install_app_title" class="w-8 h-8 rounded-full flex items-center justify-center text-xs shrink-0 transition bg-indigo-50 text-indigo-600 hover:bg-indigo-100 dark:bg-[#0a0a0a] dark:text-indigo-400 border border-indigo-100 dark:border-white/10"><i class="fas fa-download" aria-hidden="true"></i></button> <button type="button" id="themeToggleMobile" onclick="toggleTheme()" title="Sáng / Tối" aria-label="Chuyển giao diện Sáng hoặc Tối" data-i18n-title="theme_toggle_title" data-i18n-aria="theme_toggle_aria" class="w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0 transition bg-indigo-50 text-indigo-600 hover:bg-indigo-100 dark:bg-[#0a0a0a] dark:text-indigo-400 dark:hover:bg-[#111111]"></button>
+              <div id="userMenuMobile" class="hidden"><button type="button" onclick="logout()" title="Thoát" aria-label="Thoát khỏi cổng đơn hàng" data-i18n-title="btn_logout" data-i18n-aria="logout_aria" class="w-8 h-8 rounded-full bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 flex items-center justify-center text-xs shadow-sm"><i class="fas fa-sign-out-alt" aria-hidden="true"></i></button></div>
             </div>
-            
-            <div id="subLink2Wrap" class="w-full">
-              <h3 class="text-green-700 font-extrabold mb-2 text-xs md:text-sm"><i class="fas fa-link mr-1"></i>Link Subscription URL dự phòng 2:</h3>
-              <div class="flex flex-col sm:flex-row gap-2 w-full items-stretch">
-                <input type="text" id="subLink2" readonly class="w-full sm:flex-1 bg-white border border-slate-200 text-green-600 p-2.5 md:p-3 font-mono font-bold text-[10px] md:text-sm outline-none rounded-xl" onclick="this.select()">
-                <button onclick="copyToClipboard('subLink2',true)" class="shrink-0 w-full sm:w-[120px] bg-green-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs md:text-sm hover:bg-green-700 transition flex items-center justify-center"><i class="fas fa-copy mr-1"></i>COPY</button>
+          </div>
+          <div class="flex-1 w-full md:flex-1 md:min-w-[140px] min-w-0 flex items-center justify-center mx-0 md:mx-1 lg:mx-2">
+            <form id="loginSearchForm" onsubmit="event.preventDefault(); login();" class="w-full relative min-w-0"><input type="text" id="loginInput" name="vpn_no_autofill_order_search" aria-label="Nhập mã đơn hàng" data-i18n-aria="search_aria" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" data-lpignore="true" class="w-full min-w-0 bg-white dark:bg-[#0a0a0a] border-2 border-indigo-100 dark:border-white/10 rounded-full pl-5 pr-12 py-2.5 text-sm outline-none font-bold text-slate-700 dark:text-white focus:border-indigo-400 dark:focus:border-indigo-500 transition shadow-sm placeholder:dark:text-slate-500" placeholder="Nhập Mã đơn hàng (DH...)..." data-i18n-placeholder="search_placeholder"> <button type="submit" id="loginSearchBtn" title="Tìm kiếm" aria-label="Tìm kiếm đơn hàng" data-i18n-title="search_title" data-i18n-aria="search_btn_aria" class="absolute right-1 top-1/2 -translate-y-1/2 z-10 w-9 h-9 min-h-[36px] max-h-[36px] shrink-0 aspect-square bg-indigo-600 dark:bg-indigo-500 rounded-full text-white hover:bg-indigo-700 dark:hover:bg-indigo-600 flex items-center justify-center transition shadow-sm cursor-pointer"><i id="loginSearchIcon" class="fas fa-search text-xs" aria-hidden="true"></i></button></form>
+          </div>
+          <div class="hidden md:flex items-center justify-end w-auto gap-1.5 lg:gap-2 xl:gap-3 shrink-0 min-w-0">
+            <div id="desktopPortalNav" class="hidden flex items-center gap-1 lg:gap-1.5 xl:gap-2 shrink-0 whitespace-nowrap transition-all duration-300"><button onclick="switchPortalTab('p-home')" class="btn-nav-p-home desktop-tab-btn px-2 lg:px-3 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center whitespace-nowrap"><i class="fas fa-tv mr-1.5 xl:mr-2"></i><span data-i18n="tab_p_home">Bảng điều khiển</span></button> <button onclick="switchPortalTab('p-store')" class="btn-nav-p-store desktop-tab-btn px-2 lg:px-3 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center whitespace-nowrap"><i class="fas fa-shopping-cart mr-1.5 xl:mr-2"></i><span data-i18n="tab_p_store">Cửa hàng</span></button> <button onclick="switchPortalTab('p-guide')" class="btn-nav-p-guide desktop-tab-btn px-2 lg:px-3 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center whitespace-nowrap"><i class="fas fa-book mr-1.5 xl:mr-2"></i><span data-i18n="tab_p_guide">Hướng dẫn</span></button></div>
+            <select id="langSelectDesktop" onchange="changeLanguage(this.value)" class="hidden">
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">English</option>
+              <option value="zh">中文</option>
+            </select>
+            <!-- Dropdown ngôn ngữ Desktop có Cờ SVG hiển thị chuẩn trên Windows (Khóa mép phải chuẩn xác) -->
+            <div class="relative shrink-0" translate="no">
+              <button type="button" onclick="toggleLangMenu('desktop', event)" id="langBtnDesktop" class="bg-indigo-50 dark:bg-[#0a0a0a] text-indigo-700 dark:text-white border border-indigo-100 dark:border-white/10 rounded-xl px-2.5 lg:px-3 py-2 text-xs lg:text-sm font-bold flex items-center gap-1.5 lg:gap-2 outline-none hover:border-indigo-300 transition shrink-0 whitespace-nowrap"></button>
+              <div id="langMenuDesktop" class="hidden absolute right-0 top-full mt-2 w-40 bg-white dark:bg-[#14151a] border border-slate-200 dark:border-white/15 rounded-xl shadow-2xl py-1 z-[100] origin-top-right"><button type="button" onclick="pickLangOption('vi')" class="w-full px-3.5 py-2 text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-white/10 flex items-center gap-2.5"><img src="https://flagcdn.com/w40/vn.png" alt="VN" width="20" height="14" class="w-5 h-3.5 object-cover rounded-[2px] shadow-sm"><span>Tiếng Việt</span></button> <button type="button" onclick="pickLangOption('en')" class="w-full px-3.5 py-2 text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-white/10 flex items-center gap-2.5"><img src="https://flagcdn.com/w40/gb.png" alt="EN" width="20" height="14" class="w-5 h-3.5 object-cover rounded-[2px] shadow-sm"><span>English</span></button> <button type="button" onclick="pickLangOption('zh')" class="w-full px-3.5 py-2 text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-white/10 flex items-center gap-2.5"><img src="https://flagcdn.com/w40/cn.png" alt="ZH" width="20" height="14" class="w-5 h-3.5 object-cover rounded-[2px] shadow-sm"><span>中文</span></button></div>
+            </div>
+            <button type="button" id="pwaHeaderBtnDesktop" onclick="triggerPwaInstall()" title="Cài ứng dụng VPNTrinhHg" data-i18n-title="install_app_title_full" class="bg-indigo-50 hover:bg-indigo-100 dark:bg-[#0a0a0a] dark:hover:bg-[#14151a] text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-white/10 rounded-xl h-9 px-2.5 lg:px-3 text-xs font-extrabold flex items-center gap-1.5 transition shrink-0 whitespace-nowrap"><i class="fas fa-download text-xs" aria-hidden="true"></i><span data-i18n="btn_install_app">Cài App</span></button> <button type="button" id="themeToggleDesktop" onclick="toggleTheme()" title="Sáng / Tối" aria-label="Chuyển giao diện Sáng hoặc Tối" data-i18n-title="theme_toggle_title" data-i18n-aria="theme_toggle_aria" class="w-9 h-9 lg:w-9 lg:h-9 rounded-full flex items-center justify-center text-base shrink-0 transition bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-[#0a0a0a] dark:text-yellow-400 dark:hover:bg-[#111111]"></button>
+            <div id="userMenu" class="hidden shrink-0"><button type="button" onclick="logout()" class="text-xs lg:text-sm bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 font-bold px-2.5 lg:px-4 py-2 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/50 transition shadow-sm flex items-center justify-center whitespace-nowrap"><i class="fas fa-sign-out-alt md:mr-1" aria-hidden="true"></i><span class="hidden lg:inline" data-i18n="btn_logout">Thoát</span></button></div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <div id="topHeaderSpacer" class="h-[112px] md:h-[74px]" aria-hidden="true"></div>
+    <!-- CỤM ĐIỀU HƯỚNG & HỖ TRỢ DƯỚI ĐÁY TRÊN MOBILE -->
+    <div id="mobileBottomGroup" class="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-0 z-[60] flex items-center justify-center gap-2.5 pointer-events-none transition-all duration-300">
+      <!-- Block 1: Navigation Bar 3 Tab (Thanh app dưới gọn chuẩn iOS/PWA) -->
+      <div id="mobileNavWrapper" class="hidden pointer-events-auto bg-white/95 dark:bg-[#0a0a0c]/95 backdrop-blur-xl shadow-lg rounded-full p-1 flex items-center gap-1 border border-slate-200/90 dark:border-white/10 transition-all duration-200"><button type="button" onclick="switchPortalTab('p-home')" aria-label="Bảng điều khiển" title="Bảng điều khiển" data-i18n-aria="mob_nav_order_aria" data-i18n-title="mob_nav_order_aria" class="btn-nav-p-home mobile-tab-btn active flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 min-w-[54px] h-10 px-2 rounded-full transition"><i class="fas fa-tv text-sm" aria-hidden="true"></i><span class="text-[9.5px] font-bold leading-none mt-0.5 whitespace-nowrap" data-i18n="mob_nav_order">Đơn</span></button> <button type="button" onclick="switchPortalTab('p-store')" aria-label="Cửa hàng gói cước" title="Cửa hàng" data-i18n-aria="mob_nav_pkg_aria" data-i18n-title="tab_p_store" class="btn-nav-p-store mobile-tab-btn flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 min-w-[54px] h-10 px-2 rounded-full transition"><i class="fas fa-shopping-cart text-sm" aria-hidden="true"></i><span class="text-[9.5px] font-bold leading-none mt-0.5 whitespace-nowrap" data-i18n="mob_nav_pkg">Gói</span></button> <button type="button" onclick="switchPortalTab('p-guide')" aria-label="Hướng dẫn cài đặt" title="Hướng dẫn" data-i18n-aria="mob_nav_guide_aria" data-i18n-title="tab_p_guide" class="btn-nav-p-guide mobile-tab-btn flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 min-w-[54px] h-10 px-2 rounded-full transition"><i class="fas fa-book text-sm" aria-hidden="true"></i><span class="text-[9.5px] font-bold leading-none mt-0.5 whitespace-nowrap" data-i18n="mob_nav_guide">H.Dẫn</span></button></div>
+      <!-- Block 2: Nút Hỗ trợ FAB Speed Dial -->
+      <div id="mobileFabWrapper" class="pointer-events-auto relative flex flex-col items-center">
+        <div id="mobileFabMenu" class="hidden absolute bottom-full mb-3 right-0 flex-col items-end gap-2.5 transition-all duration-200"><button type="button" onclick="openWechatModal();toggleMobileFab(false)" class="flex items-center gap-2 bg-white dark:bg-[#14151a] border border-slate-200 dark:border-white/15 pl-3 pr-1.5 py-1.5 rounded-full shadow-xl"> <span class="text-xs font-extrabold text-slate-700 dark:text-white">WeChat</span> <span class="w-9 h-9 bg-wechat text-white rounded-full flex items-center justify-center text-lg shadow"><i class="fab fa-weixin" aria-hidden="true"></i></span> </button> <a href="https://t.me/hoaian57" target="_blank" rel="noopener noreferrer" onclick="toggleMobileFab(false)" class="flex items-center gap-2 bg-white dark:bg-[#14151a] border border-slate-200 dark:border-white/15 pl-3 pr-1.5 py-1.5 rounded-full shadow-xl"> <span class="text-xs font-extrabold text-slate-700 dark:text-white">Telegram</span> <span class="w-9 h-9 bg-tele text-white rounded-full flex items-center justify-center text-lg shadow"><i class="fab fa-telegram-plane" aria-hidden="true"></i></span> </a> <a href="https://www.facebook.com/trinh.hg.57" target="_blank" rel="noopener noreferrer" onclick="toggleMobileFab(false)" class="flex items-center gap-2 bg-white dark:bg-[#14151a] border border-slate-200 dark:border-white/15 pl-3 pr-1.5 py-1.5 rounded-full shadow-xl"> <span class="text-xs font-extrabold text-slate-700 dark:text-white">Messenger</span> <span class="w-9 h-9 bg-blue-600 text-white rounded-full flex items-center justify-center text-lg shadow"><i class="fab fa-facebook-messenger" aria-hidden="true"></i></span> </a> <a href="https://zalo.me/0917678211" target="_blank" rel="noopener noreferrer" onclick="toggleMobileFab(false)" class="flex items-center gap-2 bg-white dark:bg-[#14151a] border border-slate-200 dark:border-white/15 pl-3 pr-1.5 py-1.5 rounded-full shadow-xl"> <span class="text-xs font-extrabold text-slate-700 dark:text-white" data-i18n="chat_zalo">Chat Zalo</span> <span class="w-9 h-9 bg-[#0068ff] text-white rounded-full flex items-center justify-center text-[11px] font-black shadow">Zalo</span> </a></div>
+        <button type="button" id="mobileFabBtn" onclick="toggleMobileFab()" aria-label="Mở menu hỗ trợ" data-i18n-aria="support_menu_aria" class="w-12 h-12 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white shadow-xl flex items-center justify-center text-xl border-2 border-white dark:border-slate-800 active:scale-95 transition btn-heartbeat"> <i id="mobileFabIcon" class="fas fa-headset" aria-hidden="true"></i> </button>
+      </div>
+    </div>
+    <main id="mainContent" class="flex-grow z-10 px-2 md:px-4 py-4 md:py-6 max-w-[1400px] mx-auto w-full overflow-x-hidden">
+      <div id="view-portal" class="view-section mb-20 w-full">
+        <div id="p-home" class="portal-tab-content active w-full space-y-6">
+          <div class="bg-white dark:bg-[#0a0a0c] p-4 md:p-6 rounded-3xl shadow-sm border border-slate-200/80 dark:border-white/10 w-full overflow-hidden">
+            <!-- Các khối trạng thái đơn hàng (Pending/Manual/Failed/LoadError) được render động bởi JS để HTML gốc trang chủ luôn sạch SEO -->
+            <div id="portalStatusMount"></div>
+            <!-- TRẠNG THÁI ĐANG TẢI ĐƠN HÀNG (HIỆN TỨC THÌ KHI F5 PORTAL HOẶC CHUYỂN ĐƠN) -->
+            <div id="portalContentLoading" class="hidden py-10 px-4 flex-col items-center justify-center text-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-xl"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i></div>
+              <div class="text-sm font-extrabold text-slate-700 dark:text-slate-200" data-i18n="loading_order_title">Đang tải thông tin đơn hàng...</div>
+              <div class="text-xs font-medium text-slate-400 dark:text-slate-500" data-i18n="loading_order_desc">Vui lòng đợi trong giây lát</div>
+            </div>
+            <div id="portalContentSuccess" class="hidden w-full">
+              <!-- BANNER NHẮC CÀI APP PWA TRỞ LẠI ĐẦU PORTAL (TRÊN CẢNH BÁO BẢO MẬT) -->
+              <div id="pwaPortalInstallBox" class="mb-2.5 w-full">
+                <div class="bg-gradient-to-r from-indigo-50/90 via-purple-50/80 to-blue-50/70 dark:from-indigo-950/30 dark:via-purple-950/20 dark:to-blue-950/15 border border-indigo-200/80 dark:border-white/10 px-3 py-2 rounded-xl shadow-xs flex items-center justify-between gap-2.5 text-left">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs"><i class="fas fa-mobile-screen-button text-xs" aria-hidden="true"></i></div>
+                    <p class="text-slate-700 dark:text-slate-200 font-bold text-[11px] sm:text-xs leading-snug truncate" data-i18n="pwa_portal_desc">Cài ứng dụng VPNTrinhHg ra màn hình chính để mở nhanh và tra cứu đơn tiện hơn.</p>
+                  </div>
+                  <button type="button" id="pwaPortalBtn" onclick="triggerPwaInstall()" class="h-8 min-h-[32px] bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-3 rounded-lg text-[11px] transition shadow-xs whitespace-nowrap inline-flex items-center justify-center gap-1 shrink-0"><i class="fas fa-download text-[10px]" aria-hidden="true"></i><span data-i18n="pwa_install_now">Cài App</span></button>
+                </div>
               </div>
-            </div>
-
-            <div id="subLink3Wrap" class="w-full">
-              <h3 class="text-green-700 font-extrabold mb-2 text-xs md:text-sm"><i class="fas fa-link mr-1"></i>Link Subscription URL dự phòng 3:</h3>
-              <div class="flex flex-col sm:flex-row gap-2 w-full items-stretch">
-                <input type="text" id="subLink3" readonly class="w-full sm:flex-1 bg-white border border-slate-200 text-green-600 p-2.5 md:p-3 font-mono font-bold text-[10px] md:text-sm outline-none rounded-xl" onclick="this.select()">
-                <button onclick="copyToClipboard('subLink3',true)" class="shrink-0 w-full sm:w-[120px] bg-green-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs md:text-sm hover:bg-green-700 transition flex items-center justify-center"><i class="fas fa-copy mr-1"></i>COPY</button>
+              <!-- BẢNG CẢNH BÁO BẢO MẬT THU GỌN - ICON CĂN TRÁI PHỦ 2 DÒNG -->
+              <div class="mb-3.5 flex justify-center w-full">
+                <div class="bg-gradient-to-r from-rose-50/90 to-amber-50/90 dark:from-rose-950/30 dark:to-amber-950/30 border-l-4 border-l-rose-500 border border-rose-200/80 dark:border-rose-900/40 px-3 py-2.5 rounded-xl shadow-xs flex items-center gap-3 w-full text-left">
+                  <div class="w-8 h-8 rounded-full bg-rose-100 dark:bg-rose-900/50 flex items-center justify-center shrink-0 shadow-xs"><i class="fas fa-user-shield text-rose-600 dark:text-rose-400 text-sm"></i></div>
+                  <div class="flex-1 min-w-0">
+                    <h4 id="securityAlertTitle" class="text-rose-700 dark:text-rose-400 font-black text-xs uppercase tracking-wider leading-tight" data-i18n="security_alert">CẢNH BÁO BẢO MẬT</h4>
+                    <p id="securityAlertDesc" class="text-slate-700 dark:text-slate-300 font-medium text-[11px] sm:text-xs leading-snug mt-0.5" data-i18n-html="security_desc">Bắt buộc giữ bí mật <strong class="font-bold text-red-600 dark:text-red-500">Email</strong> và <strong class="font-bold text-red-600 dark:text-red-500">Mã đơn hàng</strong> để tránh bị lộ Link VPN.</p>
+                  </div>
+                </div>
               </div>
+              <div class="bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/10 rounded-2xl px-3.5 pt-3.5 pb-3.5 md:px-5 md:pt-5 md:pb-3.5 mb-4 shadow-sm relative overflow-hidden">
+                <div id="upgradeSuccessBadge" class="hidden absolute top-0 right-0 bg-red-600 dark:bg-red-500 text-white text-[9px] md:text-[10px] font-black px-3 py-1 rounded-bl-xl shadow-md z-10" data-i18n="badge_upgrade_success">🎉 NÂNG GÓI THÀNH CÔNG</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-3.5">
+                  <div class="flex flex-col gap-2">
+                    <div class="flex items-center gap-2 min-w-0"><i class="fas fa-envelope text-slate-400 w-4 text-center"></i><span class="text-[11px] md:text-xs text-slate-500 dark:text-slate-400 shrink-0">Email:</span><span id="displayEmail" class="font-bold text-slate-800 dark:text-slate-200 text-[11px] md:text-xs truncate"></span></div>
+                    <div class="flex items-center gap-2 min-w-0"><i class="fas fa-hashtag text-slate-400 w-4 text-center" aria-hidden="true"></i><span class="text-[11px] md:text-xs text-slate-500 dark:text-slate-400 shrink-0" data-i18n="order_id_label">Mã đơn:</span><span id="displayOrderId" class="font-mono font-black text-indigo-600 dark:text-indigo-400 text-xs md:text-sm"></span><button type="button" onclick="copyCurrentOrderId()" title="Sao chép mã đơn hàng" aria-label="Sao chép mã đơn hàng" data-i18n-title="copy_order_id_title" data-i18n-aria="copy_order_id_title" class="text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-white/10 w-5 h-5 rounded flex items-center justify-center transition shrink-0"><i class="far fa-copy text-xs" aria-hidden="true"></i></button></div>
+                    <div class="flex items-center gap-2 min-w-0"><i class="fas fa-box text-slate-400 w-4 text-center"></i><span class="text-[11px] md:text-xs text-slate-500 dark:text-slate-400 shrink-0" data-i18n="pkg_name_label">Gói VPN:</span><span id="displayPkg" class="font-bold text-slate-800 dark:text-slate-200 text-[11px] md:text-xs truncate"></span></div>
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <div class="flex items-center gap-2 min-w-0"><i class="fas fa-clock text-slate-400 w-4 text-center"></i><span class="text-[11px] md:text-xs text-slate-500 dark:text-slate-400 shrink-0" data-i18n="exp_date_label">HSD:</span><span id="displayExp" class="font-bold text-slate-800 dark:text-slate-200 text-[11px] md:text-xs truncate"></span></div>
+                    <div class="flex items-center gap-2 min-w-0"><i class="fas fa-arrow-up text-blue-500 dark:text-blue-400 w-4 text-center"></i><span class="text-[11px] md:text-xs text-slate-500 dark:text-slate-400 shrink-0" data-i18n="upgrade_lbl">Nâng cấp:</span><span id="displayUpgradeStatus" class="text-[9px] md:text-[10px] font-black px-2 py-0.5 rounded uppercase whitespace-nowrap"></span></div>
+                    <div class="flex items-center gap-2 min-w-0"><i class="fas fa-check-circle text-green-500 w-4 text-center"></i><span class="text-[11px] md:text-xs text-slate-500 dark:text-slate-400 shrink-0" data-i18n="status_lbl">Trạng thái:</span><span id="displayStatus" class="text-[9px] md:text-[10px] font-black px-2 py-0.5 rounded uppercase whitespace-nowrap"></span></div>
+                  </div>
+                </div>
+                <div id="dataCheckFooterWrap" class="mt-0 pt-3.5 flex justify-center border-t border-slate-100 dark:border-white/10"><button id="btnRequestData" type="button" onclick="requestDataCheck()" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold px-4 py-2 rounded-xl text-xs hover:scale-105 transition shadow-sm flex items-center justify-center btn-heartbeat outline-none whitespace-nowrap shrink-0"><i class="fas fa-chart-pie mr-1.5" aria-hidden="true"></i><span data-i18n="btn_check_data">Kiểm tra dung lượng</span></button></div>
+              </div>
+              <!-- BLOCK 1: CHỈ CHỨA CÁC ĐƯỜNG LINK SUBSCRIPTION VÀ NÚT COPY / LẤY QR -->
+              <div class="bg-green-50/70 dark:bg-green-950/20 border-2 border-dashed border-green-500 dark:border-green-800 p-3 sm:p-4 rounded-2xl w-full space-y-2.5 relative" id="linkBoxes"></div>
+              <!-- BLOCK 2: CONTAINER ĐỘC LẬP CHỨA 2 NÚT NÂNG GÓI VÀ GIA HẠN (TÁCH BIỆT KHỎI KHỐI LINK SUB) -->
+              <div id="portalActionButtons" class="mt-4 grid grid-cols-2 gap-3 w-full"></div>
             </div>
-
-            <div class="mt-4 flex justify-center border-t border-green-200 pt-4">
-              <button onclick="switchPortalTab('p-store')" class="w-full bg-indigo-600 text-white font-bold px-6 py-3 rounded-xl text-xs md:text-sm hover:bg-indigo-700 transition flex items-center justify-center"><i class="fas fa-redo-alt mr-1"></i><span data-i18n="btn_renew">GIA HẠN</span></button>
+          </div>
+          <div class="flex justify-center mt-6 mb-8"><button onclick="switchPortalTab('p-guide')" class="bg-gradient-to-r from-blue-500 to-indigo-600 dark:from-blue-400 dark:to-indigo-500 text-white font-black py-3 px-6 rounded-full shadow-lg dark:shadow-[0_0_20px_rgba(99,102,241,0.5)] hover:scale-105 transition-transform flex items-center gap-2 text-xs md:text-sm max-w-[90vw] text-center"><i class="fas fa-question-circle text-lg"></i><span data-i18n="btn_watch_guide">Chưa biết sử dụng? Xem hướng dẫn ngay!</span></button></div>
+          <h2 class="text-xl font-extrabold text-center mb-6 text-slate-800 dark:text-slate-200" data-i18n="faq_title">Câu hỏi thường gặp (FAQ)</h2>
+          <div id="faqPortalHomeContainer" class="space-y-3"></div>
+        </div>
+        <div id="p-store" class="portal-tab-content w-full">
+          <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-6 md:p-8 mb-8 text-white shadow-lg flex flex-col md:flex-row items-center gap-6">
+            <div class="flex-1">
+              <div class="text-xl md:text-3xl font-black mb-3" data-i18n="promo_title">🚀 Kết Nối Mượt Mà, Lướt Web Thoải Mái!</div>
+              <p class="text-sm font-medium opacity-90" data-i18n="promo_desc">Hỗ trợ: <b class="text-yellow-300">Facebook, Messenger, Instagram, Threads, Telegram, Zalo, YouTube...</b></p>
+            </div>
+            <i class="fas fa-rocket text-6xl opacity-80 hidden md:block"></i>
+          </div>
+          <div class="flex justify-center gap-1 mb-6 pkg-filters-wrap p-[3px] rounded-full w-fit max-w-full mx-auto overflow-x-auto flex-nowrap pkg-filters backdrop-blur-md"><button onclick="renderPackages('all')" id="ptab-all" class="tab-btn active px-3 py-1 rounded-full font-bold text-xs leading-tight shrink-0 whitespace-nowrap" data-i18n="tab_all">Tất cả</button> <button onclick="renderPackages('travel')" id="ptab-travel" class="tab-btn px-3 py-1 rounded-full font-bold text-xs leading-tight shrink-0 whitespace-nowrap" data-i18n="tab_travel">Du lịch</button> <button onclick="renderPackages('cycle')" id="ptab-cycle" class="tab-btn px-3 py-1 rounded-full font-bold text-xs leading-tight shrink-0 whitespace-nowrap" data-i18n="tab_cycle">Chu kỳ</button> <button onclick="renderPackages('usage')" id="ptab-usage" class="tab-btn px-3 py-1 rounded-full font-bold text-xs leading-tight shrink-0 whitespace-nowrap" data-i18n="tab_usage">Dung lượng</button></div>
+          <div id="packagesContainerPortal" class="grid md:grid-cols-3 gap-4 md:gap-6 mb-10 w-full"></div>
+        </div>
+        <div id="p-guide" class="portal-tab-content w-full">
+          <div class="bg-white dark:bg-[#0a0a0a] p-4 md:p-8 rounded-3xl mb-8 border border-slate-200 dark:border-white/10 shadow-sm w-full relative overflow-hidden">
+            <div id="guideCategoryList" class="w-full">
+              <h2 id="guideListHeading" class="text-xl font-extrabold text-slate-800 dark:text-slate-200 mb-6 border-b border-slate-100 dark:border-slate-700 pb-4"><i class="fas fa-book-open text-indigo-500 mr-2"></i><span data-i18n="guides_heading">Hướng dẫn Cài đặt</span></h2>
+              <div id="guideCategoriesContainer" class="space-y-8"></div>
+            </div>
+            <div id="guideDetailView" class="hidden w-full relative">
+              <button onclick="closeGuideArticle()" class="mb-4 text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-2 hover:opacity-80 transition text-sm"><i class="fas fa-arrow-left"></i> <span data-i18n="guide_back_list">Quay lại danh sách</span></button>
+              <div id="guideDetailWatermark" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+              <div class="relative z-10">
+                <h2 id="guideDetailTitle" class="text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-slate-200 mb-2" data-i18n="guide_default_title">Hướng dẫn cài đặt VPN</h2>
+                <div id="guideDetailMeta" class="text-[11px] md:text-xs text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-100 dark:border-slate-700 pb-4"></div>
+                <div id="guideText" class="text-sm text-slate-800 dark:text-slate-300 leading-relaxed font-medium"></div>
+              </div>
             </div>
           </div>
         </div>
-
       </div>
-      <div class="flex justify-center mt-6 mb-8">
-        <button onclick="switchPortalTab('p-guide')" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-black py-3 px-6 rounded-full shadow-lg hover:scale-105 transition-transform flex items-center gap-2 text-xs md:text-sm max-w-[90vw] text-center"><i class="fas fa-question-circle text-lg"></i><span data-i18n="btn_watch_guide">Chưa biết sử dụng? Xem hướng dẫn ngay!</span></button>
-      </div>
-      <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-6 md:p-8 mb-8 text-white shadow-lg flex flex-col md:flex-row items-center gap-6">
-        <div class="flex-1"><h3 class="text-xl md:text-3xl font-black mb-3" data-i18n="promo_title">🚀 Chơi Game & Lướt Mạng Không Giới Hạn!</h3><p class="text-sm font-medium opacity-90" data-i18n="promo_desc">Hỗ trợ: <b class="text-yellow-300">TikTok, Facebook, Messenger, Instagram, Zalo, YouTube...</b><br>Ping thấp: <b class="text-green-300">Liên Quân Mobile, Genshin Impact...</b></p></div>
-        <i class="fas fa-rocket text-6xl opacity-80 hidden md:block"></i>
-      </div>
-      <h3 class="text-xl font-extrabold text-center mb-6 text-slate-800" data-i18n="faq_title">Câu hỏi thường gặp (FAQ)</h3>
-      <div id="faqPortalHomeContainer" class="space-y-3"></div>
-    </div>
- 
-    <div id="p-store" class="portal-tab-content w-full">
-      <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-6 md:p-8 mb-8 text-white shadow-lg flex flex-col md:flex-row items-center gap-6">
-        <div class="flex-1"><h3 class="text-xl md:text-3xl font-black mb-3" data-i18n="promo_title">🚀 Chơi Game & Lướt Mạng Không Giới Hạn!</h3><p class="text-sm font-medium opacity-90" data-i18n="promo_desc">Hỗ trợ: <b class="text-yellow-300">TikTok, Facebook, Messenger, Instagram, Zalo, YouTube...</b><br>Ping thấp: <b class="text-green-300">Liên Quân Mobile, Genshin Impact...</b></p></div>
-        <i class="fas fa-rocket text-6xl opacity-80 hidden md:block"></i>
-      </div>
-      <div class="flex justify-start md:justify-center gap-2 mb-6 bg-white p-1.5 rounded-xl w-full md:w-fit mx-auto border border-slate-100 shadow-sm overflow-x-auto flex-nowrap pkg-filters">
-        <button onclick="renderPackages('all')"   id="ptab-all"   class="tab-btn active text-slate-600 px-4 py-2.5 rounded-lg font-bold text-xs md:text-sm shrink-0 whitespace-nowrap" data-i18n="tab_all">Tất cả</button>
-        <button onclick="renderPackages('travel')" id="ptab-travel" class="tab-btn text-slate-600 px-4 py-2.5 rounded-lg font-bold text-xs md:text-sm shrink-0 whitespace-nowrap" data-i18n="tab_travel">Du lịch</button>
-        <button onclick="renderPackages('cycle')" id="ptab-cycle" class="tab-btn text-slate-600 px-4 py-2.5 rounded-lg font-bold text-xs md:text-sm shrink-0 whitespace-nowrap" data-i18n="tab_cycle">Chu kỳ</button>
-        <button onclick="renderPackages('usage')" id="ptab-usage" class="tab-btn text-slate-600 px-4 py-2.5 rounded-lg font-bold text-xs md:text-sm shrink-0 whitespace-nowrap" data-i18n="tab_usage">Dung lượng</button>
-      </div>
-      <div id="packagesContainerPortal" class="grid md:grid-cols-3 gap-4 md:gap-6 mb-10 w-full"></div>
-    </div>
- 
-    <div id="p-guide" class="portal-tab-content w-full">
-      <div class="bg-white p-4 md:p-8 rounded-3xl mb-8 border border-slate-200 shadow-sm w-full">
-        <h2 class="text-xl font-extrabold text-slate-800 mb-6 border-b border-slate-100 pb-4"><i class="fas fa-book-open text-indigo-500 mr-2"></i>Hướng dẫn Cài đặt</h2>
-        <div class="flex flex-wrap gap-2 mb-6 justify-center">
-          <button onclick="showGuide('android')" id="btn-dev-android" class="dev-btn bg-white border border-slate-200 px-5 py-2.5 rounded-xl font-bold flex items-center text-xs md:text-sm shadow-sm hover:bg-slate-50 transition"><i class="fab fa-android text-green-500 text-lg mr-2"></i>Android</button>
-          <button onclick="showGuide('windows')" id="btn-dev-windows" class="dev-btn bg-white border border-slate-200 px-5 py-2.5 rounded-xl font-bold flex items-center text-xs md:text-sm shadow-sm hover:bg-slate-50 transition"><i class="fab fa-windows text-blue-500 text-lg mr-2"></i>Windows</button>
-          <button onclick="showGuide('macos')"  id="btn-dev-macos"  class="dev-btn bg-white border border-slate-200 px-5 py-2.5 rounded-xl font-bold flex items-center text-xs md:text-sm shadow-sm hover:bg-slate-50 transition"><i class="fab fa-apple text-slate-800 text-lg mr-2"></i>MacOS</button>
-          <button onclick="showGuide('ios')"    id="btn-dev-ios"    class="dev-btn bg-white border border-slate-200 px-5 py-2.5 rounded-xl font-bold flex items-center text-xs md:text-sm shadow-sm hover:bg-slate-50 transition"><i class="fab fa-app-store-ios text-blue-400 text-lg mr-2"></i>iOS</button>
+      <div id="view-store" class="view-section active mb-24 md:mb-20 w-full">
+        <div class="text-center mb-4 mt-2 md:mt-3 px-2 w-full">
+          <p id="storeHeroSlogan" class="text-2xl sm:text-3xl md:text-5xl font-extrabold mb-2 text-indigo-600 dark:text-indigo-400 leading-tight tracking-tight" data-i18n="hero_slogan">Chặn thì vượt. Lướt mượt như gió.</p>
+          <h1 id="storeHeroTitle" class="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 dark:text-slate-100 mb-3 max-w-4xl mx-auto leading-snug" data-i18n="hero_title"><span class="text-indigo-600 dark:text-indigo-400">Dịch Vụ VPN Tốc Độ Cao</span> iOS, Android, PC – <span class="text-indigo-600 dark:text-indigo-400">Kích Hoạt Tự Động</span>, Không Cần Đợi Admin Duyệt</h1>
+          <div class="dock-wrapper" id="dockWrapper">
+            <div class="dock-marquee" id="dockMarquee"></div>
+          </div>
         </div>
-        <div id="guideContent" class="hidden overflow-x-auto w-full">
-          <div id="guideText" class="text-sm text-slate-800 leading-relaxed font-medium"></div>
-        </div>
-      </div>
-      <h3 class="text-xl font-extrabold text-center mb-6 text-slate-800" data-i18n="faq_title">Câu hỏi thường gặp (FAQ)</h3>
-      <div id="faqPortalContainer" class="space-y-3"></div>
-    </div>
-  </div>
- 
-  <div id="view-store" class="view-section active mb-20 w-full">
-    <div class="text-center mb-8 mt-2 md:mt-4 px-2 w-full">
-      <h1 class="text-3xl md:text-5xl font-extrabold mb-3 text-slate-800 leading-tight" data-i18n="hero_title">Vượt rào cản. <span class="text-indigo-600">Kết nối thế giới.</span></h1>
-      <p class="text-xs md:text-base text-slate-600 font-medium mb-5" data-i18n="hero_desc">Trải nghiệm VPN chất lượng cao từ ba nhà mạng viễn thông lớn.</p>
-      <div class="flex justify-center">
-        <div class="flex items-center gap-2 bg-yellow-50 px-5 py-2.5 rounded-full border border-yellow-200 shadow-sm w-fit max-w-[95vw]">
-          <span class="text-[11px] md:text-sm font-black text-slate-800 text-center" data-i18n="header_contact">Cần test tốc độ app nào? Liên hệ Admin qua Messenger hoặc Zalo</span>
-        </div>
-      </div>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mb-10">
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-center"><i class="fas fa-globe text-2xl md:text-3xl text-blue-500 mb-2"></i><h4 class="font-bold text-xs md:text-sm" data-i18n="feat_1">Mở khóa mọi Nền tảng</h4></div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-center"><i class="fas fa-gamepad text-2xl md:text-3xl text-purple-500 mb-2"></i><h4 class="font-bold text-xs md:text-sm" data-i18n="feat_2">Ping thấp, Tối ưu Game</h4></div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-center"><i class="fas fa-user-secret text-2xl md:text-3xl text-slate-800 mb-2"></i><h4 class="font-bold text-xs md:text-sm" data-i18n="feat_3">Không lưu Nhật ký</h4></div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-center"><i class="fas fa-laptop-house text-2xl md:text-3xl text-indigo-500 mb-2"></i><h4 class="font-bold text-xs md:text-sm" data-i18n="feat_4">Đa hệ điều hành</h4></div>
-    </div>
-    <div class="flex justify-start md:justify-center gap-2 mb-6 bg-white p-1.5 rounded-xl w-full md:w-fit mx-auto border border-slate-100 shadow-sm overflow-x-auto flex-nowrap pkg-filters">
-      <button onclick="renderPackages('all')"   id="htab-all"   class="tab-btn active text-slate-600 px-4 py-2.5 rounded-lg font-bold text-xs md:text-sm whitespace-nowrap shrink-0" data-i18n="tab_all">Tất cả</button>
-      <button onclick="renderPackages('travel')" id="htab-travel" class="tab-btn text-slate-600 px-4 py-2.5 rounded-lg font-bold text-xs md:text-sm whitespace-nowrap shrink-0" data-i18n="tab_travel">Du lịch</button>
-      <button onclick="renderPackages('cycle')" id="htab-cycle" class="tab-btn text-slate-600 px-4 py-2.5 rounded-lg font-bold text-xs md:text-sm whitespace-nowrap shrink-0" data-i18n="tab_cycle">Chu kỳ</button>
-      <button onclick="renderPackages('usage')" id="htab-usage" class="tab-btn text-slate-600 px-4 py-2.5 rounded-lg font-bold text-xs md:text-sm whitespace-nowrap shrink-0" data-i18n="tab_usage">Dung lượng</button>
-    </div>
-    <div id="packagesContainerHome" class="grid md:grid-cols-3 gap-4 md:gap-6 mb-10 w-full"></div>
-    <div id="checkoutSection" class="hidden mt-6 scroll-mt-24 w-full">
-      <div class="text-center mb-6"><h3 class="text-xl md:text-3xl font-extrabold text-slate-800" data-i18n="checkout_title">Thanh toán Đơn hàng</h3></div>
-      <form id="orderForm" onsubmit="submitOrder(event)">
-        <div class="grid lg:grid-cols-2 gap-6">
-          <div class="bg-white border border-slate-200 p-5 md:p-8 rounded-3xl flex flex-col shadow-sm">
-            <div class="bg-indigo-50 px-5 py-4 rounded-xl mb-5 flex justify-between items-center border border-indigo-100">
-              <div><p class="text-sm font-black text-slate-800 uppercase" id="selectedPackageName"></p><p class="text-xs font-bold text-slate-500 mt-0.5" id="selectedPackageData"></p></div>
-              <p class="text-lg md:text-xl font-black text-indigo-600" id="selectedPackagePrice"></p>
-            </div>
-            <input type="email" id="cusEmail" required placeholder="Nhập Email nhận đơn" data-i18n-placeholder="email_placeholder"
-              class="w-full border border-slate-200 rounded-xl p-3.5 outline-none text-sm focus:border-indigo-500 mb-2 bg-slate-50">
-            <div class="bg-red-50 border border-red-200 p-3 rounded-xl mb-5 flex items-start gap-2">
-              <i class="fas fa-exclamation-triangle text-red-500 mt-0.5"></i>
-              <p class="text-[11px] md:text-xs text-red-700 font-bold" data-i18n="email_warning">Vui lòng nhập đúng Email — mail kích hoạt sẽ gửi về đây.</p>
-            </div>
-            <label class="block font-bold text-xs text-slate-700 mb-2">Phương thức thanh toán:</label>
-            <div class="grid grid-cols-4 gap-2 mb-4">
-              <button type="button" onclick="selectPayMethod('bank')"   id="pay-btn-bank"   class="col-span-2 pay-btn active bg-indigo-50 border-indigo-500 text-indigo-700 border-2 font-bold py-2.5 rounded-xl flex flex-col items-center gap-1 text-xs shadow-sm"><i class="fas fa-university text-xl"></i>Ngân hàng VN</button>
-              <button type="button" onclick="selectPayMethod('alipay')" id="pay-btn-alipay" class="col-span-1 pay-btn bg-white border-slate-200 text-slate-600 border-2 font-bold py-2.5 rounded-xl flex flex-col items-center gap-1 text-xs shadow-sm hover:bg-slate-50"><i class="fab fa-alipay text-xl text-blue-500"></i>Alipay</button>
-              <button type="button" onclick="selectPayMethod('wechat')" id="pay-btn-wechat" class="col-span-1 pay-btn bg-white border-slate-200 text-slate-600 border-2 font-bold py-2.5 rounded-xl flex flex-col items-center gap-1 text-xs shadow-sm hover:bg-slate-50"><i class="fab fa-weixin text-xl text-green-500"></i>Weixin</button>
-            </div>
-            <input type="hidden" id="payMethod" value="bank">
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 mb-4">
-              <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="needSupport" onchange="toggleZalo()" checked class="mt-1 w-4 h-4 accent-indigo-600">
-                <span class="font-bold text-xs md:text-sm text-slate-800 pt-0.5" data-i18n="need_support">Cần Hỗ trợ Zalo/Tele cài đặt</span>
-              </label>
-              <input type="text" id="cusZalo" required class="w-full border border-slate-300 rounded-lg p-2.5 mt-3 outline-none text-xs" placeholder="Nhập Zalo / Telegram...">
-            </div>
-            <div class="mb-4">
-              <label class="block font-bold text-xs text-slate-700 mb-2" data-i18n="choose_dur">Chọn thời gian:</label>
-              <div class="grid grid-cols-4 gap-2 text-center">
-                <button type="button" onclick="selectDuration(1)"  id="dur-btn-1"  class="dur-btn active bg-indigo-600 text-white font-bold py-2 rounded-lg text-sm">1 <span class="text-[10px] font-normal" data-i18n="month_lbl">Tháng</span></button>
-                <button type="button" onclick="selectDuration(3)"  id="dur-btn-3"  class="dur-btn bg-white border border-slate-200 text-slate-600 font-bold py-2 rounded-lg text-sm hover:bg-slate-50">3 <span class="text-[10px] font-normal" data-i18n="month_lbl">Tháng</span></button>
-                <button type="button" onclick="selectDuration(6)"  id="dur-btn-6"  class="dur-btn bg-white border border-slate-200 text-slate-600 font-bold py-2 rounded-lg text-sm hover:bg-slate-50">6 <span class="text-[10px] font-normal" data-i18n="month_lbl">Tháng</span></button>
-                <button type="button" onclick="selectDuration(12)" id="dur-btn-12" class="dur-btn bg-white border border-slate-200 text-slate-600 font-bold py-2 rounded-lg text-sm hover:bg-slate-50">12 <span class="text-[10px] font-normal" data-i18n="month_lbl">Tháng</span></button>
-              </div>
-              <div id="priceCalculation" class="mt-3 text-sm font-black text-indigo-700 bg-indigo-50 border border-indigo-100 p-2.5 rounded-lg text-center"></div>
-            </div>
-            <div class="sticky bottom-0 z-40 mt-auto pt-4 bg-white/90 backdrop-blur-md rounded-b-3xl pb-2">
-              <button type="submit" id="btnConfirm" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3.5 md:py-4 rounded-xl text-sm uppercase transition shadow-md" data-i18n="btn_create_order">TẠO MÃ QR CHUYỂN KHOẢN</button>
+        <h2 class="sr-only" data-i18n="sr_highlights">Ưu điểm nổi bật của dịch vụ VPNTrinhHg</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 mb-8 md:mb-10 w-full">
+          <div class="col-span-2 md:col-span-1 w-full bg-gradient-to-br from-indigo-500 to-indigo-700 p-4 sm:p-5 md:p-6 rounded-[1.5rem] text-white shadow-md flex flex-col justify-center relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+            <div class="absolute -right-4 -bottom-4 text-indigo-400/40 text-6xl md:text-8xl group-hover:rotate-12 transition-transform duration-500"><i class="fas fa-globe-asia"></i></div>
+            <div class="relative z-10">
+              <h3 class="text-base sm:text-lg md:text-2xl font-black mb-1 md:mb-2" data-i18n="feat_1">Mở khóa mọi nền tảng</h3>
+              <p class="text-indigo-100 text-[11px] md:text-sm font-medium opacity-95 leading-relaxed" data-i18n="feat_1_desc">Truy cập mượt mà Facebook, TikTok, Netflix xuyên quốc gia mà không gặp rào cản địa lý.</p>
             </div>
           </div>
-          <div id="checkoutRightCol" class="bg-white border border-slate-200 p-5 md:p-8 rounded-3xl shadow-sm flex flex-col"></div>
+          <div class="col-span-1 w-full bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 md:p-6 rounded-[1.5rem] border border-slate-100 dark:border-amber-500/30 shadow-sm flex flex-col justify-center hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden group">
+            <div class="absolute -right-4 -bottom-4 text-amber-100 dark:text-amber-500/10 text-5xl sm:text-6xl md:text-8xl group-hover:-rotate-12 transition-transform duration-500"><i class="fas fa-bolt"></i></div>
+            <div class="relative z-10">
+              <div class="w-9 h-9 md:w-12 md:h-12 bg-amber-50 dark:bg-[#111111] rounded-2xl flex items-center justify-center mb-2 md:mb-3"><i class="fas fa-bolt text-lg md:text-2xl text-amber-500 dark:text-amber-400"></i></div>
+              <h3 class="font-bold text-slate-800 dark:text-white text-sm sm:text-lg md:text-2xl mb-1 md:mb-2 leading-tight" data-i18n="feat_2">Tốc độ cực cao</h3>
+              <p class="text-[11px] md:text-sm text-slate-500 dark:text-slate-300 font-medium leading-snug sm:leading-relaxed" data-i18n="feat_2_desc">Đường truyền ổn định, tối ưu mượt mà cho mạng xã hội &amp; Stream video chuẩn 4K.</p>
+            </div>
+          </div>
+          <div class="col-span-1 w-full bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 md:p-6 rounded-[1.5rem] border border-slate-100 dark:border-emerald-500/30 shadow-sm flex flex-col justify-center hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden group">
+            <div class="absolute -right-4 -bottom-4 text-emerald-50 dark:text-emerald-500/10 text-5xl sm:text-6xl md:text-8xl group-hover:rotate-12 transition-transform duration-500"><i class="fas fa-user-secret"></i></div>
+            <div class="relative z-10">
+              <div class="w-9 h-9 md:w-12 md:h-12 bg-emerald-50 dark:bg-[#111111] rounded-2xl flex items-center justify-center mb-2 md:mb-3"><i class="fas fa-user-secret text-lg md:text-2xl text-emerald-500 dark:text-emerald-400"></i></div>
+              <h3 class="font-bold text-slate-800 dark:text-white text-sm sm:text-lg md:text-2xl mb-1 md:mb-2 leading-tight" data-i18n="feat_3">Không lưu Nhật ký</h3>
+              <p class="text-[11px] md:text-sm text-slate-500 dark:text-slate-300 font-medium leading-snug sm:leading-relaxed" data-i18n="feat_3_desc">Bảo mật tuyệt đối thông tin dữ liệu, ẩn danh hoàn toàn trên Internet.</p>
+            </div>
+          </div>
         </div>
-      </form>
+        <h2 id="storePackagesHeading" class="text-xl md:text-2xl font-extrabold text-center mb-4 text-slate-800 dark:text-slate-100" data-i18n="store_packages_heading">Bảng giá gói VPN tốc độ cao</h2>
+        <div class="flex justify-center gap-1 mb-6 pkg-filters-wrap p-[3px] rounded-full w-fit max-w-full mx-auto overflow-x-auto flex-nowrap pkg-filters backdrop-blur-md"><button onclick="renderPackages('all')" id="htab-all" class="tab-btn active px-3 py-1 rounded-full font-bold text-xs leading-tight shrink-0 whitespace-nowrap" data-i18n="tab_all">Tất cả</button> <button onclick="renderPackages('travel')" id="htab-travel" class="tab-btn px-3 py-1 rounded-full font-bold text-xs leading-tight shrink-0 whitespace-nowrap" data-i18n="tab_travel">Du lịch</button> <button onclick="renderPackages('cycle')" id="htab-cycle" class="tab-btn px-3 py-1 rounded-full font-bold text-xs leading-tight shrink-0 whitespace-nowrap" data-i18n="tab_cycle">Chu kỳ</button> <button onclick="renderPackages('usage')" id="htab-usage" class="tab-btn px-3 py-1 rounded-full font-bold text-xs leading-tight shrink-0 whitespace-nowrap" data-i18n="tab_usage">Dung lượng</button></div>
+        <div id="packagesContainerHome" class="grid md:grid-cols-3 gap-4 md:gap-6 mb-10 w-full"></div>
+        <div id="checkoutSection" class="hidden mt-6 scroll-mt-24 w-full">
+          <div class="text-center mb-6">
+            <h2 id="checkoutTitle" class="text-xl md:text-3xl font-extrabold text-slate-800 dark:text-slate-200" data-i18n="checkout_title">Thanh toán Đơn hàng</h2>
+          </div>
+          <form id="orderForm" onsubmit="submitOrder(event)">
+            <div class="grid lg:grid-cols-2 gap-6 items-start min-w-0">
+              <div class="bg-white dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/10 p-4 sm:p-5 md:p-6 rounded-3xl flex flex-col shadow-sm min-w-0">
+                <div id="checkoutPackageCardSummary" class="bg-indigo-50 dark:bg-indigo-900/40 px-4 py-3 rounded-xl mb-3 flex justify-between items-center border border-indigo-100 dark:border-indigo-500/30">
+                  <div>
+                    <p class="text-sm font-black text-slate-800 dark:text-white uppercase" id="selectedPackageName"></p>
+                    <p class="text-xs font-bold text-slate-500 dark:text-slate-200 mt-0.5" id="selectedPackageData"></p>
+                  </div>
+                  <p class="text-lg md:text-xl font-black text-indigo-600 dark:text-indigo-300 dark:drop-shadow-[0_0_8px_rgba(165,180,252,0.8)]" id="selectedPackagePrice"></p>
+                </div>
+                <div id="upgradePriceNote" class="hidden bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50 p-2.5 rounded-xl mb-3 text-amber-800 dark:text-amber-300 text-[11px] font-bold text-center"></div>
+                <div id="emailBlock">
+                  <input type="email" id="cusEmail" required placeholder="Nhập Email nhận đơn" data-i18n-placeholder="email_placeholder" class="w-full border border-slate-200 dark:border-white/20 rounded-xl p-3 outline-none text-sm focus:border-indigo-500 mb-1.5 bg-slate-50 dark:bg-black text-slate-800 dark:text-white placeholder:dark:text-slate-500">
+                  <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/50 px-3 py-2 rounded-xl mb-3 flex items-center gap-2">
+                    <i class="fas fa-exclamation-triangle text-red-500 shrink-0 text-xs"></i>
+                    <p class="text-[11px] text-red-700 dark:text-red-400 font-bold leading-snug" data-i18n="email_warning">Vui lòng nhập đúng Email — mail kích hoạt sẽ gửi về đây.</p>
+                  </div>
+                </div>
+                <label class="block font-bold text-xs text-slate-700 dark:text-slate-200 mb-1.5" data-i18n="choose_method">Phương thức thanh toán:</label>
+                <div class="grid grid-cols-4 gap-1.5 sm:gap-2 mb-3"><button type="button" onclick="selectPayMethod('bank')" id="pay-btn-bank" class="col-span-2 pay-btn active bg-indigo-50 dark:bg-indigo-500/30 border-indigo-500 dark:border-indigo-400 text-indigo-700 dark:text-indigo-300 border-2 font-bold py-2 px-1.5 rounded-xl flex flex-col items-center justify-center whitespace-nowrap gap-0.5 text-xs shadow-sm relative min-w-0"><i class="fas fa-university text-lg"></i><span data-i18n="pay_bank_vn">Ngân hàng VN</span><span class="absolute -top-2 right-1 bg-green-100 border border-green-300 text-green-700 text-[8px] font-black px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap" data-i18n="auto_badge">Tự động 24/24</span></button> <button type="button" onclick="selectPayMethod('alipay')" id="pay-btn-alipay" class="col-span-1 pay-btn bg-white dark:bg-black border-slate-200 dark:border-white/20 text-slate-600 dark:text-slate-300 border-2 font-bold py-2 px-1 rounded-xl flex flex-col items-center justify-center whitespace-nowrap gap-0.5 text-xs shadow-sm hover:bg-slate-50 dark:hover:bg-slate-900 min-w-0"><i class="fab fa-alipay text-lg text-blue-500"></i>Alipay</button> <button type="button" onclick="selectPayMethod('wechat')" id="pay-btn-wechat" class="col-span-1 pay-btn bg-white dark:bg-black border-slate-200 dark:border-white/20 text-slate-600 dark:text-slate-300 border-2 font-bold py-2 px-1 rounded-xl flex flex-col items-center justify-center whitespace-nowrap gap-0.5 text-xs shadow-sm hover:bg-slate-50 dark:hover:bg-slate-900 min-w-0"><i class="fab fa-weixin text-lg text-green-500"></i>Weixin</button></div>
+                <input type="hidden" id="payMethod" value="bank">
+                <div class="bg-slate-50 dark:bg-black/50 p-2.5 rounded-xl border border-slate-200 dark:border-white/10 mb-3"><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" id="needSupport" onchange="toggleZalo()" checked class="mt-0.5 w-4 h-4 accent-indigo-600"><span class="font-bold text-xs text-slate-800 dark:text-slate-200" data-i18n="need_support">Cần Hỗ trợ Cài đặt (Zalo/Tele)</span></label> <input type="text" id="cusZalo" required class="w-full border border-slate-300 dark:border-white/20 rounded-lg p-2 mt-2 outline-none text-xs text-slate-800 dark:text-white bg-white dark:bg-black placeholder:dark:text-slate-500" placeholder="Nhập Zalo / Telegram..." data-i18n-placeholder="contact_placeholder"></div>
+                <div id="durationBlock" class="mb-3">
+                  <label class="block font-bold text-xs text-slate-700 dark:text-slate-200 mb-1.5" data-i18n="choose_dur">Chọn thời gian:</label>
+                  <div class="grid grid-cols-5 gap-1.5 sm:gap-2 text-center"><button type="button" onclick="selectDuration(1)" id="dur-btn-1" class="dur-btn min-w-0 px-0.5 active bg-indigo-600 text-white border border-indigo-600 font-bold py-2 rounded-lg text-xs sm:text-sm">1 <span class="block sm:inline text-[9px] font-normal leading-tight" data-i18n="month_lbl">Tháng</span></button> <button type="button" onclick="selectDuration(3)" id="dur-btn-3" class="dur-btn min-w-0 px-0.5 bg-white dark:bg-[#0a0a0c] border border-slate-200 dark:border-white/15 text-slate-600 dark:text-zinc-300 font-bold py-2 rounded-lg text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-white/10">3 <span class="block sm:inline text-[9px] font-normal leading-tight" data-i18n="month_lbl">Tháng</span></button> <button type="button" onclick="selectDuration(6)" id="dur-btn-6" class="dur-btn min-w-0 px-0.5 bg-white dark:bg-[#0a0a0c] border border-slate-200 dark:border-white/15 text-slate-600 dark:text-zinc-300 font-bold py-2 rounded-lg text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-white/10">6 <span class="block sm:inline text-[9px] font-normal leading-tight" data-i18n="month_lbl">Tháng</span></button> <button type="button" onclick="selectDuration(12)" id="dur-btn-12" class="dur-btn min-w-0 px-0.5 bg-white dark:bg-[#0a0a0c] border border-slate-200 dark:border-white/15 text-slate-600 dark:text-zinc-300 font-bold py-2 rounded-lg text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-white/10">12 <span class="block sm:inline text-[9px] font-normal leading-tight" data-i18n="month_lbl">Tháng</span></button> <button type="button" onclick="selectDuration('custom')" id="dur-btn-custom" class="dur-btn min-w-0 px-0.5 bg-white dark:bg-[#0a0a0c] border border-slate-200 dark:border-white/15 text-slate-600 dark:text-zinc-300 font-bold py-2 rounded-lg text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-white/10">X <span class="block sm:inline text-[9px] font-normal leading-tight" data-i18n="month_lbl">Tháng</span></button></div>
+                  <div id="customDurWrap" class="hidden mt-2">
+                    <div class="flex items-center gap-2 bg-indigo-50 dark:bg-indigo-900/30 p-2 rounded-lg border border-indigo-100 dark:border-indigo-500/30"><label class="text-xs font-bold text-indigo-800 dark:text-indigo-300 whitespace-nowrap pl-1" data-i18n="input_months">Nhập số tháng:</label><input type="number" id="customDurInput" min="1" max="120" value="2" oninput="calculateTotal()" class="w-full p-1.5 text-sm border border-slate-300 dark:border-white/20 rounded outline-none focus:border-indigo-500 font-bold bg-white dark:bg-black text-center text-slate-800 dark:text-white"></div>
+                  </div>
+                  <div id="priceCalculation" class="mt-2 text-xs sm:text-sm font-black text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-100 dark:border-indigo-500/30 px-3 py-2 rounded-xl text-center leading-snug"></div>
+                </div>
+                <!-- KHỐI LỰA CHỌN VÒNG ĐỜI LINK SUB (PHẦN F) -->
+                <div id="subLinkLifecycleWrap" class="mb-3 p-3 bg-slate-50 dark:bg-[#121212] border border-slate-200 dark:border-white/10 rounded-2xl space-y-2">
+                  <div class="flex items-center gap-1.5"><span class="font-extrabold text-xs text-slate-800 dark:text-white uppercase tracking-wider" data-i18n="sub_lifecycle_title">Xử lý link sub</span> <span class="relative group"><button type="button" aria-label="Giải thích lựa chọn xử lý link sub" data-i18n-aria="sub_lifecycle_help_aria" onclick="const t=this.nextElementSibling;if(t)t.classList.toggle('hidden')" class="w-5 h-5 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-indigo-600 transition"><i class="fas fa-circle-question text-xs" aria-hidden="true"></i></button><span class="hidden group-hover:block group-focus-within:block absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 w-60 p-2 bg-slate-900 text-white text-[11px] rounded-xl shadow-lg z-30 font-medium leading-relaxed text-center" data-i18n="sub_lifecycle_help_tip"> Chọn giữ link sub cũ hoặc nhận link sub mới. </span></span></div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label id="lblSubKeep" class="cursor-pointer border-2 border-slate-200 dark:border-white/10 rounded-xl p-2.5 flex flex-col justify-start hover:border-indigo-300 transition select-none bg-white dark:bg-black">
+                      <div class="flex items-center gap-1.5 mb-1"><input type="radio" name="subLinkDecisionRadio" value="KEEP_EXISTING" onchange="onSubDecisionChange(this.value)" class="text-indigo-600"> <span class="font-extrabold text-xs text-slate-800 dark:text-white" data-i18n="sub_keep_title">Giữ link cũ</span></div>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-snug" data-i18n="sub_keep_desc">Giữ link sub cũ từ gói trước.</p>
+                    </label>
+                    <label id="lblSubNew" class="cursor-pointer border-2 border-slate-200 dark:border-white/10 rounded-xl p-2.5 flex flex-col justify-start hover:border-indigo-300 transition select-none bg-white dark:bg-black">
+                      <div class="flex items-center gap-1.5 mb-1"><input type="radio" name="subLinkDecisionRadio" value="CREATE_NEW" onchange="onSubDecisionChange(this.value)" class="text-indigo-600"> <span class="font-extrabold text-xs text-slate-800 dark:text-white" data-i18n="sub_new_title">Cấp link mới</span></div>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-snug" data-i18n="sub_new_desc">Cấp link mới độc lập (khuyên dùng nếu chưa rõ).</p>
+                    </label>
+                  </div>
+                  <!-- Chọn link đích nếu email có nhiều link -->
+                  <div id="multiLinkSelectorWrap" class="hidden mt-1.5 pt-1.5 border-t border-slate-200 dark:border-white/10"><span class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1" data-i18n="sub_select_target">Chọn link đích cần giữ:</span> <select id="targetLinkSubSelect" class="w-full text-xs font-bold p-2 border border-slate-300 dark:border-white/20 rounded-lg bg-white dark:bg-black text-slate-800 dark:text-white outline-none focus:border-indigo-500"></select></div>
+                </div>
+                <!-- KHỐI NHẬP MÃ GIẢM GIÁ (COUPON / VOUCHER) -->
+                <div id="couponBlockWrap" class="mb-3">
+                  <label class="block font-bold text-xs text-slate-700 dark:text-slate-200 mb-1 flex items-center gap-1.5"> <i class="fas fa-ticket text-purple-600"></i><span data-i18n="coupon_label">Mã giảm giá (Coupon):</span> </label>
+                  <div class="flex gap-2 min-w-0"><input type="text" id="couponInput" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCouponCode();}" placeholder="Nhập mã coupon (nếu có)..." data-i18n-placeholder="coupon_placeholder" class="flex-1 min-w-0 border border-slate-200 dark:border-white/20 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-800 dark:text-white bg-slate-50 dark:bg-black uppercase outline-none focus:border-purple-500"> <button type="button" onclick="applyCouponCode()" id="btnApplyCoupon" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition active:scale-95 whitespace-nowrap shrink-0 shadow-sm" data-i18n="coupon_apply"> Áp dụng </button></div>
+                  <div id="couponAppliedMsg" class="hidden mt-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1"></div>
+                </div>
+                <!-- Dòng Note Hoàn tiền (nền đỏ nhạt, viền đỏ, tĩnh gọn 1 dòng) -->
+                <div class="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 px-3 py-2 rounded-xl mb-3 text-left">
+                  <p class="text-[11px] text-red-700 dark:text-red-400 font-medium leading-snug m-0"><b class="font-bold text-red-800 dark:text-red-300" data-i18n="refund_short_label">Hoàn tiền:</b> <span data-i18n="refund_short_desc">Website không hỗ trợ hoàn tiền sau khi mua.</span></p>
+                </div>
+                <div class="mt-auto pt-2"><button type="submit" id="btnConfirm" class="w-full bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white font-black py-3.5 md:py-4 rounded-xl text-sm uppercase transition shadow-md dark:shadow-[0_0_20px_rgba(99,102,241,0.5)] whitespace-nowrap" data-i18n="btn_create_order">TẠO MÃ QR CHUYỂN KHOẢN</button></div>
+              </div>
+              <div id="checkoutRightCol" class="bg-white dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/10 p-4 sm:p-5 md:p-6 rounded-3xl shadow-sm flex flex-col min-w-0"></div>
+            </div>
+          </form>
+        </div>
+        <section id="seoStoreInfoSection" aria-labelledby="seoGuideHeading" class="mt-10 mb-8 bg-white dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 md:p-8 shadow-sm">
+          <div class="max-w-4xl mx-auto space-y-5">
+            <div class="text-center space-y-2">
+              <h2 id="seoGuideHeading" class="text-lg md:text-2xl font-extrabold text-slate-800 dark:text-slate-100" data-i18n="seo_heading">VPN tốc độ cao cho iOS, Android, Windows &amp; macOS – Kích hoạt tự động</h2>
+              <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n-html="seo_desc">Hạ tầng <strong>VPNTrinhHg</strong> sử dụng các giao thức VLESS, Hysteria2,… dễ tương thích với các app VPN và ổn định, tối ưu độ trễ thấp với băng thông lên tới 3Gbps cho mạng 4G/5G và Wi-Fi tại Trung Quốc.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-left">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#121318] border border-slate-200/80 dark:border-white/10">
+                <h3 class="font-extrabold text-sm text-indigo-700 dark:text-indigo-400 mb-1" data-i18n="seo_step1_t">1. Chọn gói cước phù hợp</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="seo_step1_d">Linh hoạt gói theo chu kỳ 1 tháng, 3 tháng, 1 năm hoặc gói dung lượng vĩnh viễn không giới hạn thời gian sử dụng.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#121318] border border-slate-200/80 dark:border-white/10">
+                <h3 class="font-extrabold text-sm text-indigo-700 dark:text-indigo-400 mb-1" data-i18n="seo_step2_t">2. Thanh toán VietQR tự động</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="seo_step2_d">Quét mã QR ngân hàng Việt Nam duyệt tự động 24/24 trong vài giây, hỗ trợ thanh toán Alipay và Weixin linh hoạt theo nhu cầu cho khách.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#121318] border border-slate-200/80 dark:border-white/10">
+                <h3 class="font-extrabold text-sm text-indigo-700 dark:text-indigo-400 mb-1" data-i18n="seo_step3_t">3. Nhập Link Sub 1 chạm</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="seo_step3_d">Tải Shadowrocket, Hiddify, FlClash, Karing hoặc v2rayN rồi bấm nút nhập trực tiếp hoặc quét mã QR trên Portal đơn hàng.</p>
+              </div>
+            </div>
+            <div id="seoDeviceGuideLinks" class="flex flex-wrap md:flex-nowrap items-center justify-center gap-2 pt-1 text-xs font-bold overflow-x-auto">
+              <span class="text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0" data-i18n="seo_guide_prefix">Xem hướng dẫn theo thiết bị:</span>
+              <a href="/portal/guide/android" onclick="if(window.router){event.preventDefault();window.router.navigate('/portal/guide/android');}" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition whitespace-nowrap shrink-0" data-i18n="seo_guide_android">Hướng dẫn Android</a>
+              <a href="/portal/guide/ios" onclick="if(window.router){event.preventDefault();window.router.navigate('/portal/guide/ios');}" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition whitespace-nowrap shrink-0" data-i18n="seo_guide_ios">Hướng dẫn iOS</a>
+              <a href="/portal/guide/windows" onclick="if(window.router){event.preventDefault();window.router.navigate('/portal/guide/windows');}" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition whitespace-nowrap shrink-0" data-i18n="seo_guide_windows">Hướng dẫn Windows</a>
+              <a href="/portal/guide/macos" onclick="if(window.router){event.preventDefault();window.router.navigate('/portal/guide/macos');}" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition whitespace-nowrap shrink-0" data-i18n="seo_guide_macos">Hướng dẫn macOS</a>
+            </div>
+          </div>
+        </section>
+        <h2 class="text-xl font-extrabold text-center mt-12 mb-6 text-slate-800 dark:text-slate-200" data-i18n="faq_title">Câu hỏi thường gặp (FAQ)</h2>
+        <div id="faqStoreContainer" class="space-y-3">
+          <details class="bg-white dark:bg-[#0a0a0a] rounded-2xl shadow-sm border border-slate-100 dark:border-white/10 group w-full transition-all">
+            <summary class="font-bold text-indigo-700 dark:text-indigo-300 text-sm flex justify-between items-center outline-none p-4 md:p-5 select-none cursor-pointer"><span>Làm sao lấy Link cài đặt sau khi mua?</span><span class="transition group-open:rotate-180 text-slate-400 dark:text-slate-500"><i class="fas fa-chevron-down"></i></span></summary>
+            <div class="px-4 pb-4 md:px-5 md:pb-5"><p class="text-slate-600 dark:text-slate-200 text-xs font-medium leading-relaxed">Nhập Mã đơn hàng (DH...) vào thanh tìm kiếm trên cùng hoặc mở trực tiếp đường dẫn Cổng Đơn Hàng trong email kích hoạt được gửi sau khoảng 5 phút.</p></div>
+          </details>
+          <details class="bg-white dark:bg-[#0a0a0a] rounded-2xl shadow-sm border border-slate-100 dark:border-white/10 group w-full transition-all">
+            <summary class="font-bold text-indigo-700 dark:text-indigo-300 text-sm flex justify-between items-center outline-none p-4 md:p-5 select-none cursor-pointer"><span>VPN này có dùng được ổn định ở Trung Quốc không?</span><span class="transition group-open:rotate-180 text-slate-400 dark:text-slate-500"><i class="fas fa-chevron-down"></i></span></summary>
+            <div class="px-4 pb-4 md:px-5 md:pb-5"><p class="text-slate-600 dark:text-slate-200 text-xs font-medium leading-relaxed">Có. Hệ thống dùng giao thức VLESS, Hysteria2 tối ưu riêng cho mạng 4G/5G và Wi-Fi tại Trung Quốc để truy cập TikTok, Facebook, Messenger, Instagram, Telegram, Zalo, YouTube mượt mà.</p></div>
+          </details>
+          <details class="bg-white dark:bg-[#0a0a0a] rounded-2xl shadow-sm border border-slate-100 dark:border-white/10 group w-full transition-all">
+            <summary class="font-bold text-indigo-700 dark:text-indigo-300 text-sm flex justify-between items-center outline-none p-4 md:p-5 select-none cursor-pointer"><span>Có những phương thức thanh toán nào?</span><span class="transition group-open:rotate-180 text-slate-400 dark:text-slate-500"><i class="fas fa-chevron-down"></i></span></summary>
+            <div class="px-4 pb-4 md:px-5 md:pb-5"><p class="text-slate-600 dark:text-slate-200 text-xs font-medium leading-relaxed">Hỗ trợ chuyển khoản ngân hàng Việt Nam (VietQR tự động 24/24), Alipay và Weixin.</p></div>
+          </details>
+          <details class="bg-white dark:bg-[#0a0a0a] rounded-2xl shadow-sm border border-slate-100 dark:border-white/10 group w-full transition-all">
+            <summary class="font-bold text-indigo-700 dark:text-indigo-300 text-sm flex justify-between items-center outline-none p-4 md:p-5 select-none cursor-pointer"><span>Đổi điện thoại hoặc máy tính mới có dùng tiếp được không?</span><span class="transition group-open:rotate-180 text-slate-400 dark:text-slate-500"><i class="fas fa-chevron-down"></i></span></summary>
+            <div class="px-4 pb-4 md:px-5 md:pb-5"><p class="text-slate-600 dark:text-slate-200 text-xs font-medium leading-relaxed">Có. Bạn chỉ cần tra cứu lại Mã đơn hàng trên website để lấy link hoặc quét mã QR cài đặt lại trên máy mới.</p></div>
+          </details>
+        </div>
+      </div>
+      <div id="view-policy" class="view-section mb-24 md:mb-20 w-full">
+        <div class="bg-white dark:bg-[#0a0a0a] p-5 md:p-8 rounded-3xl border border-slate-200 dark:border-white/10 shadow-sm w-full">
+          <div class="mb-6 pb-4 border-b border-slate-100 dark:border-white/10">
+            <button onclick="router.navigate('/')" class="text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-2 hover:opacity-80 transition text-xs md:text-sm mb-2"><i class="fas fa-arrow-left"></i> <span data-i18n="policy_back_home">Quay lại trang chủ</span></button>
+            <h2 id="policyPageTitle" class="text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-white" data-i18n="policy_page_title">Chính Sách &amp; Pháp Lý</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="policy_page_desc">Các điều khoản, quy định sử dụng và chính sách hoàn tiền chính thức của VPNTrinhHg.</p>
+          </div>
+          <!-- Mục lục xem nhanh -->
+          <div class="bg-[#f8faff] dark:bg-[#14151a] border border-indigo-100 dark:border-white/10 rounded-2xl p-4 md:p-5 mb-8 shadow-sm">
+            <div class="font-extrabold text-indigo-600 dark:text-indigo-400 text-sm md:text-base flex items-center gap-2 mb-3"><i class="fas fa-list-ul"></i><span data-i18n="policy_toc_title">Mục lục xem nhanh</span></div>
+            <div class="flex flex-col gap-2"><a href="#policy-terms" onclick="scrollToPolicySection('policy-terms');return false;" class="cursor-pointer text-indigo-950 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold text-xs md:text-sm flex items-center gap-2"><span class="text-indigo-400 font-black">›</span><span data-i18n="policy_terms_short">Chính sách sử dụng</span></a> <a href="#policy-disclaimer" onclick="scrollToPolicySection('policy-disclaimer');return false;" class="cursor-pointer text-indigo-950 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold text-xs md:text-sm flex items-center gap-2"><span class="text-indigo-400 font-black">›</span><span data-i18n="policy_disclaimer_short">Miễn trừ trách nhiệm</span></a> <a href="#policy-refund" onclick="scrollToPolicySection('policy-refund');return false;" class="cursor-pointer text-indigo-950 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold text-xs md:text-sm flex items-center gap-2"><span class="text-indigo-400 font-black">›</span><span data-i18n="policy_refund_short">Quy định hoàn tiền</span></a></div>
+          </div>
+          <!-- 3 Phần nội dung nối tiếp -->
+          <div class="max-w-4xl space-y-8">
+            <section id="policy-terms" class="scroll-mt-24 pt-2">
+              <h2 class="text-lg md:text-xl font-extrabold text-indigo-700 dark:text-indigo-400 mb-3 pb-2 border-b border-slate-100 dark:border-white/10 flex items-center gap-2"><i class="fas fa-shield-halved text-indigo-500"></i><span data-i18n="policy_terms_h2">1. Chính sách sử dụng dịch vụ</span></h2>
+              <div id="policyBodyTerms" class="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium space-y-2.5"><p data-i18n="policy_terms_default">Quý khách sử dụng dịch vụ VPN vui lòng tuân thủ quy định pháp luật nước sở tại, không sử dụng dịch vụ vào các mục đích vi phạm pháp luật.</p></div>
+            </section>
+            <section id="policy-disclaimer" class="scroll-mt-24 pt-2">
+              <h2 class="text-lg md:text-xl font-extrabold text-indigo-700 dark:text-indigo-400 mb-3 pb-2 border-b border-slate-100 dark:border-white/10 flex items-center gap-2"><i class="fas fa-scale-balanced text-indigo-500"></i><span data-i18n="policy_disclaimer_h2">2. Miễn trừ trách nhiệm pháp lý</span></h2>
+              <div id="policyBodyDisclaimer" class="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium space-y-2.5"><p data-i18n="policy_disclaimer_default">Chúng tôi chỉ cung cấp giải pháp mạng kỹ thuật. Khách hàng chịu toàn bộ trách nhiệm về các hoạt động và nội dung truy cập cá nhân.</p></div>
+            </section>
+            <section id="policy-refund" class="scroll-mt-24 pt-2">
+              <h2 class="text-lg md:text-xl font-extrabold text-indigo-700 dark:text-indigo-400 mb-3 pb-2 border-b border-slate-100 dark:border-white/10 flex items-center gap-2"><i class="fas fa-hand-holding-dollar text-indigo-500"></i><span data-i18n="policy_refund_h2">3. Quy định hoàn tiền</span></h2>
+              <div id="policyBodyRefund" class="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium space-y-2.5"><p data-i18n="policy_refund_default">Website không áp dụng chính sách hoàn tiền cho các đơn hàng đã thanh toán và kích hoạt thành công. Quý khách vui lòng lưu ý và cân nhắc trước khi thanh toán.</p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer id="footerArea" class="bg-white dark:bg-black border-t border-slate-200 dark:border-white/10 pt-8 pb-4 z-10 w-full mt-auto transition-colors duration-300">
+      <div class="max-w-[1400px] mx-auto px-4">
+        <!-- KHỐI 5 CỘT TRÊN MÁY TÍNH / 2x2 TRÊN ĐIỆN THOẠI -->
+        <div id="footerFullColsWrap" class="grid grid-cols-2 lg:grid-cols-5 gap-5 md:gap-6 mb-4 pb-5 border-b border-slate-100 dark:border-white/10 text-xs">
+          <!-- CỘT 1: THƯƠNG HIỆU -->
+          <div id="footerBrandCol" class="col-span-2 lg:col-span-1 space-y-2.5">
+            <div id="footerBrandName" class="font-extrabold text-lg text-indigo-700 dark:text-indigo-400">VPNTrinhHg</div>
+            <p id="footerBrandDesc" class="text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n-html="footer_brand_desc">Chặn thì vượt. Lướt mượt như gió. Hệ thống hạ tầng VPN tự động hóa 100%, bảo mật &amp; ẩn danh tuyệt đối.</p>
+            <div id="footerBrandBadge" class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800"><span id="footerBrandBadgeDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> <span id="footerBrandBadgeText" data-i18n="footer_online_badge">Hệ thống trực tuyến 24/7</span></div>
+          </div>
+          <!-- 4 CỘT TIẾP THEO (DỊCH VỤ, HƯỚNG DẪN, PHÁP LÝ, WEB DỰ PHÒNG) -->
+          <div id="footerDynCols" class="contents">
+            <div class="space-y-2"><div class="font-extrabold text-sm text-slate-800 dark:text-white uppercase tracking-wider" data-i18n="footer_col_services">Dịch vụ</div><ul class="space-y-1.5 text-slate-600 dark:text-slate-300 font-medium"><li><a href="/" data-u="/" onclick="return footerLinkClick(event,this)" class="hover:text-indigo-600 transition flex items-center gap-1.5 text-left"><span>›</span> <span data-i18n="footer_link_pricing">Bảng giá VPN</span></a></li><li><a href="/portal/guide" data-u="/portal/guide" onclick="return footerLinkClick(event,this)" class="hover:text-indigo-600 transition flex items-center gap-1.5 text-left"><span>›</span> <span data-i18n="footer_link_guide_center">Trung tâm hướng dẫn</span></a></li></ul></div>
+            <div class="space-y-2"><div class="font-extrabold text-sm text-slate-800 dark:text-white uppercase tracking-wider" data-i18n="footer_col_guides">Hướng dẫn</div><ul class="space-y-1.5 text-slate-600 dark:text-slate-300 font-medium"><li><a href="/portal/guide/ios" data-u="/portal/guide/ios" onclick="return footerLinkClick(event,this)" class="hover:text-indigo-600 transition flex items-center gap-1.5 text-left"><span>›</span> <span data-i18n="footer_link_ios">Cài đặt iOS</span></a></li><li><a href="/portal/guide/android" data-u="/portal/guide/android" onclick="return footerLinkClick(event,this)" class="hover:text-indigo-600 transition flex items-center gap-1.5 text-left"><span>›</span> <span data-i18n="footer_link_android">Cài đặt Android</span></a></li><li><a href="/portal/guide/windows" data-u="/portal/guide/windows" onclick="return footerLinkClick(event,this)" class="hover:text-indigo-600 transition flex items-center gap-1.5 text-left"><span>›</span> <span data-i18n="footer_link_windows">Cài đặt Windows</span></a></li><li><a href="/portal/guide/macos" data-u="/portal/guide/macos" onclick="return footerLinkClick(event,this)" class="hover:text-indigo-600 transition flex items-center gap-1.5 text-left"><span>›</span> <span data-i18n="footer_link_macos">Cài đặt macOS</span></a></li></ul></div>
+            <div class="space-y-2"><div class="font-extrabold text-sm text-slate-800 dark:text-white uppercase tracking-wider" data-i18n="footer_col_legal">Pháp lý</div><ul class="space-y-1.5 text-slate-600 dark:text-slate-300 font-medium"><li><a href="/policy/terms" data-u="/policy/terms" onclick="return footerLinkClick(event,this)" class="hover:text-indigo-600 transition flex items-center gap-1.5 text-left"><span>›</span> <span data-i18n="footer_link_terms">Điều khoản sử dụng</span></a></li><li><a href="/policy/disclaimer" data-u="/policy/disclaimer" onclick="return footerLinkClick(event,this)" class="hover:text-indigo-600 transition flex items-center gap-1.5 text-left"><span>›</span> <span data-i18n="footer_link_disclaimer">Miễn trừ trách nhiệm</span></a></li><li><a href="/policy/refund" data-u="/policy/refund" onclick="return footerLinkClick(event,this)" class="hover:text-indigo-600 transition flex items-center gap-1.5 text-left"><span>›</span> <span data-i18n="footer_link_refund">Quy định hoàn tiền</span></a></li></ul></div>
+          </div>
+        </div>
+        <!-- HÀNG TIỆN ÍCH DƯỚI: 4 NÚT HỖ TRỢ BÊN TRÁI & COPYRIGHT BÊN PHẢI -->
+        <div id="footerBottomRow" class="flex flex-col md:flex-row justify-between items-center gap-3 py-2">
+          <div class="hidden" id="footerBackupsContainer"></div>
+          <!-- Các nút hỗ trợ đồng nhất chiều cao 36px -->
+          <div id="footerSupportBtns" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto footer-support-btns"><a href="https://zalo.me/0917678211" target="_blank" rel="noopener noreferrer" class="h-9 min-h-[36px] bg-[#0068ff]/10 text-[#0068ff] dark:bg-[#0068ff]/20 dark:text-[#66a3ff] px-3 rounded-xl font-bold text-xs hover:bg-[#0068ff]/20 transition flex items-center justify-center gap-1.5 leading-none"><i class="fas fa-phone text-xs"></i><span>Zalo Support</span></a> <a href="https://www.facebook.com/trinh.hg.57" target="_blank" rel="noopener noreferrer" class="h-9 min-h-[36px] bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 px-3 rounded-xl font-bold text-xs hover:bg-blue-100 transition flex items-center justify-center gap-1.5 leading-none"><i class="fab fa-facebook-messenger text-xs"></i><span>Mess Support</span></a> <button type="button" onclick="openWechatModal()" class="h-9 min-h-[36px] bg-green-50 text-[#07C160] dark:bg-green-900/30 dark:text-[#20d877] px-3 rounded-xl font-bold text-xs hover:bg-green-100 transition flex items-center justify-center gap-1.5 leading-none"><i class="fab fa-weixin text-xs"></i><span>WeChat</span></button> <a href="https://t.me/hoaian57" target="_blank" rel="noopener noreferrer" class="h-9 min-h-[36px] bg-sky-50 text-sky-600 dark:bg-sky-900/30 dark:text-sky-400 px-3 rounded-xl font-bold text-xs hover:bg-sky-100 transition flex items-center justify-center gap-1.5 leading-none"><i class="fab fa-telegram-plane text-xs"></i><span>Telegram</span></a></div>
+          <!-- Dòng copyright cùng 1 hàng bên phải trên máy tính, căn giữa trên điện thoại -->
+          <div id="footerCopyright" class="text-center md:text-right text-[11px] md:text-xs font-semibold text-slate-400 dark:text-slate-500 shrink-0">© 2026 VPNTrinhHg. All rights reserved.</div>
+        </div>
+        <div id="footerBottomNote" class="hidden text-center text-[11px] text-slate-400 dark:text-slate-500 pt-2 mt-2 border-t border-slate-100 dark:border-white/10"></div>
+      </div>
+    </footer>
+    <!-- MODAL XEM NỘI DUNG CHÍNH SÁCH / MIỄN TRỪ PHÁP LÝ -->
+    <div id="policyModal" class="hidden fixed inset-0 z-[99900] bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm" onclick="closePolicyModal()">
+      <div class="bg-white dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/10 p-6 md:p-8 rounded-3xl max-w-xl w-full shadow-2xl relative max-h-[85vh] flex flex-col" onclick="event.stopPropagation()">
+        <button type="button" onclick="closePolicyModal()" title="Đóng" aria-label="Đóng chính sách" data-i18n-title="close" data-i18n-aria="policy_close_aria" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition"> <i class="fas fa-times text-sm" aria-hidden="true"></i> </button>
+        <div id="policyModalTitle" role="heading" aria-level="2" class="font-extrabold text-lg md:text-xl text-slate-800 dark:text-slate-100 mb-3 pb-2 border-b border-slate-100 dark:border-white/10"></div>
+        <div id="policyModalContent" class="overflow-y-auto text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium space-y-2.5 pr-1"></div>
+      </div>
     </div>
-    <h3 class="text-xl font-extrabold text-center mt-16 mb-6 text-slate-800" data-i18n="faq_title">Câu hỏi thường gặp (FAQ)</h3>
-    <div id="faqStoreContainer" class="space-y-3"></div>
-  </div>
- 
-</main>
- 
-<footer id="footerArea" class="bg-white border-t border-slate-200 py-4 z-10 w-full mt-auto">
-  <div class="max-w-7xl mx-auto px-4 flex flex-col-reverse md:flex-row justify-between items-center gap-3">
-    <p class="text-xs font-bold text-slate-500">© 2026 VPN Trinh Hg. All rights reserved.</p>
-    <div class="flex gap-2">
-      <a href="https://zalo.me/0917678211" target="_blank" class="bg-blue-50 text-blue-600 px-3 py-2 rounded-xl font-bold text-xs hover:bg-blue-100 transition"><i class="fas fa-phone mr-1"></i>Zalo Support</a>
-      <a href="https://www.facebook.com/trinh.hg.57" target="_blank" class="bg-indigo-50 text-indigo-600 px-3 py-2 rounded-xl font-bold text-xs hover:bg-indigo-100 transition"><i class="fab fa-facebook-messenger mr-1"></i>Mess Support</a>
-    </div>
-  </div>
-</footer>
- 
-<script>
-// Tự nhận diện Domain
-const API_URL = window.location.origin;  
-const GOOGLE_MAIL_API = "https://script.google.com/macros/s/AKfycbyQjEln9By0HuUPtboqJpb1INI6rRp52BxvHR8HaE5fs8qojfgau1R_27P4RyLLxXIp/exec";
-const SESSION_KEY = 'vpn_portal_session_24h';
-const DB_KEY = 'vpn_orders_db';
- 
-let lastScrollY = 0;
-window.addEventListener('scroll',()=>{
-  const nav=document.getElementById('mainNav');
-  if(window.scrollY>lastScrollY&&window.scrollY>80)nav.classList.add('nav-hidden');
-  else nav.classList.remove('nav-hidden');
-  lastScrollY=window.scrollY;
-});
-const obs=new IntersectionObserver(es=>es.forEach(e=>{const s=document.getElementById('floatingSocials');e.isIntersecting?s.classList.add('opacity-0','pointer-events-none','translate-y-10'):s.classList.remove('opacity-0','pointer-events-none','translate-y-10');}),{threshold:.1});
-window.addEventListener('DOMContentLoaded',()=>obs.observe(document.getElementById('footerArea')));
- 
-// ── i18n ──
-const i18n={
-  vi:{brand:"VPN Trinh Hg",search_placeholder:"Nhập Mã Đơn hoặc Email...",btn_logout:"Thoát",
-      tab_p_home:"Trang chủ",tab_p_store:"Cửa hàng",tab_p_guide:"Hướng dẫn",
-      pending_title:"Đơn hàng đang chờ Admin duyệt",btn_copy:"COPY LINK",btn_renew:"GIA HẠN",
-      btn_watch_guide:"Chưa biết sử dụng? Xem hướng dẫn ngay!",
-      order_id_label:"Mã Đơn",pkg_name_label:"Gói",exp_date_label:"Ngày Hết Hạn",time_left_label:"Còn Lại",
-      hero_title:"Vượt rào cản. <span class='text-indigo-600'>Kết nối thế giới.</span>",
-      hero_desc:"Trải nghiệm VPN chất lượng cao từ ba nhà mạng viễn thông lớn.",
-      feat_1:"Mở khóa mọi Nền tảng",feat_2:"Ping thấp, Tối ưu Game",feat_3:"Không lưu Nhật ký",feat_4:"Đa hệ điều hành",
-      tab_all:"Tất cả",tab_travel:"Du lịch",tab_cycle:"Chu kỳ",tab_usage:"Dung lượng",
-      checkout_title:"Thanh toán Đơn hàng",email_placeholder:"Nhập Email nhận đơn",
-      btn_create_order:"TẠO MÃ QR CHUYỂN KHOẢN",btn_paid:"TÔI ĐÃ CHUYỂN KHOẢN",
-      month_lbl:"Tháng",choose_dur:"Chọn thời gian:",
-      email_warning:"Vui lòng nhập đúng Email vì chúng tôi sẽ gửi mail kích hoạt.",
-      header_contact:"Cần test app nào? Liên hệ Admin qua Messenger hoặc Zalo",
-      guide_title:"Hướng dẫn Thanh toán",guide_desc:"Điền Email, chọn thời gian & phương thức, sau đó tạo đơn để lấy mã QR.",
-      guide_empty:"<p class='text-center py-8 text-slate-400'>Đang cập nhật hướng dẫn...</p>",
-      promo_title:"🚀 Chơi Game & Lướt Mạng Không Giới Hạn!",
-      promo_desc:"Hỗ trợ: <b class='text-yellow-300'>TikTok, Facebook, Messenger, Instagram, Zalo, YouTube...</b><br>Ping thấp: <b class='text-green-300'>Liên Quân Mobile, Genshin Impact...</b>",
-      data_label:"Dung lượng:",dev_label:"Không giới hạn thiết bị",speed_label:"Băng thông > 100Gbps",
-      btn_buy:"Đăng ký Gói Này",btn_contact:"Liên hệ Admin",
-      copy_memo:"Nội dung chuyển khoản:",copy_amount:"Số tiền:",need_support:"Cần Hỗ trợ Cài đặt (Zalo/Tele)",
-      faq_title:"Câu hỏi thường gặp (FAQ)",
-      faq_1_q:"Làm sao lấy Link cài đặt?",faq_1_a:"Nhập Mã Đơn hoặc Email vào thanh tìm kiếm trên cùng.",
-      faq_2_q:"VPN hỗ trợ những app nào?",faq_2_a:"TikTok, Facebook, Messenger, Instagram, Telegram, Zalo, YouTube... Nhắn Admin để test.",
-      faq_3_q:"Có những phương thức thanh toán nào?",faq_3_a:"Ngân hàng VN (VietQR), Alipay, Weixin.",
-      faq_4_q:"Đổi máy có dùng tiếp được không?",faq_4_a:"Có. Tra cứu lại Mã Đơn trên web.",
-      status_pending:"Chờ duyệt",status_success:"Thành công",status_failed:"Từ chối",lifetime_lbl:"Vĩnh viễn",days_lbl:" Ngày",expired_lbl:"Đã hết hạn",
-      btn_check_data:"Kiểm tra dung lượng"},
-  en:{brand:"VPN Trinh Hg",search_placeholder:"Order ID or Email...",btn_logout:"Exit",
-      tab_p_home:"Home",tab_p_store:"Store",tab_p_guide:"Guide",
-      pending_title:"Order pending approval",btn_copy:"COPY URL",btn_renew:"RENEW",
-      btn_watch_guide:"Don't know how? Read the guide now!",
-      order_id_label:"Order ID",pkg_name_label:"Plan",exp_date_label:"Exp. Date",time_left_label:"Remaining",
-      hero_title:"Break barriers. <span class='text-indigo-600'>Connect the world.</span>",
-      hero_desc:"Premium VPN experience with unlimited bandwidth.",
-      feat_1:"Unblock everything",feat_2:"Low Ping Gaming",feat_3:"No-log Policy",feat_4:"Multi-OS",
-      tab_all:"All",tab_travel:"Travel",tab_cycle:"Cycle",tab_usage:"Data",
-      checkout_title:"Checkout",email_placeholder:"Enter your Email",
-      btn_create_order:"CREATE PAYMENT QR",btn_paid:"I HAVE PAID",
-      month_lbl:"Months",choose_dur:"Duration:",
-      email_warning:"Please enter a valid Email. Activation link will be sent here.",
-      header_contact:"Want to test an app? Contact Admin via Messenger or Zalo",
-      guide_title:"Payment Instructions",guide_desc:"Fill Email, choose duration & method, then create order.",
-      guide_empty:"<p class='text-center py-8 text-slate-400'>Guide updating...</p>",
-      promo_title:"🚀 Unlimited Gaming & Browsing!",
-      promo_desc:"Smooth: <b class='text-yellow-300'>TikTok, Facebook, Messenger, Instagram, Zalo, YouTube...</b><br>Low ping: <b class='text-green-300'>Arena of Valor, Genshin Impact...</b>",
-      data_label:"Data:",dev_label:"Unlimited devices",speed_label:"Speed > 100Gbps",
-      btn_buy:"Subscribe Now",btn_contact:"Contact Admin",
-      copy_memo:"Transfer Memo:",copy_amount:"Amount:",need_support:"Need Setup Support",
-      faq_title:"FAQ",faq_1_q:"Where is the setup guide?",faq_1_a:"Enter Order ID in the search bar above.",
-      faq_2_q:"What apps does VPN support?",faq_2_a:"TikTok, Facebook, Messenger, Instagram, Telegram, Zalo, YouTube...",
-      faq_3_q:"Payment methods?",faq_3_a:"Vietnam Bank, Alipay, Weixin.",
-      faq_4_q:"Can I change my device?",faq_4_a:"Yes. Re-enter your Order ID to get the config link.",
-      status_pending:"Pending",status_success:"Active",status_failed:"Rejected",lifetime_lbl:"Lifetime",days_lbl:" Days",expired_lbl:"Expired",
-      btn_check_data:"Check Data Usage"},
-  zh:{brand:"VPN Trinh Hg",search_placeholder:"输入订单号或邮箱...",btn_logout:"退出",
-      tab_p_home:"主页",tab_p_store:"商店",tab_p_guide:"指南",
-      pending_title:"订单处理中",btn_copy:"复制链接",btn_renew:"续费",
-      btn_watch_guide:"不知如何使用？立即查看指南！",
-      order_id_label:"订单号",pkg_name_label:"套餐",exp_date_label:"到期日期",time_left_label:"剩余",
-      hero_title:"突破界限。<span class='text-indigo-600'>连接世界。</span>",hero_desc:"体验优质VPN，不限带宽。",
-      feat_1:"解锁所有平台",feat_2:"低延迟游戏",feat_3:"无日志记录",feat_4:"多操作系统",
-      tab_all:"全部",tab_travel:"旅游",tab_cycle:"周期",tab_usage:"流量",
-      checkout_title:"结账",email_placeholder:"输入您的邮箱",
-      btn_create_order:"创建支付二维码",btn_paid:"我已付款",
-      month_lbl:"个月",choose_dur:"选择时长：",
-      email_warning:"请输入有效邮箱，激活链接将发送到此地址。",
-      header_contact:"想测试某个应用？通过Messenger或Zalo联系管理员",
-      guide_title:"付款说明",guide_desc:"填写邮箱，选择时长和付款方式，然后创建订单。",
-      guide_empty:"<p class='text-center py-8 text-slate-400'>教程更新中...</p>",
-      promo_title:"🚀 无限游戏与浏览！",
-      promo_desc:"流畅访问: <b class='text-yellow-300'>TikTok, Facebook, Messenger, Zalo, YouTube...</b><br>低延迟: <b class='text-green-300'>王者荣耀, 原神...</b>",
-      data_label:"流量:",dev_label:"无限制设备",speed_label:"带宽 > 100Gbps",
-      btn_buy:"立即订阅",btn_contact:"联系管理员",
-      copy_memo:"转账备注:",copy_amount:"金额:",need_support:"需要人工设置支持",
-      faq_title:"常见问题",faq_1_q:"如何获取安装指南？",faq_1_a:"在顶部搜索栏输入订单号。",
-      faq_2_q:"VPN支持哪些应用？",faq_2_a:"TikTok、Facebook、Messenger、Instagram、Telegram、YouTube...",
-      faq_3_q:"有哪些付款方式？",faq_3_a:"越南银行、支付宝、微信支付 (Weixin)。",
-      faq_4_q:"可以更换设备吗？",faq_4_a:"可以，重新输入订单号即可获取链接。",
-      status_pending:"待处理",status_success:"已激活",status_failed:"已拒绝",lifetime_lbl:"永久",days_lbl:" 天",expired_lbl:"已过期",
-      btn_check_data:"检查流量"}
-};
- 
-// BẢNG GIÁ ĐÃ ĐƯỢC CẬP NHẬT THEO YÊU CẦU MỚI NHẤT
-const pkgs=[
- {id:'t1',category:['cycle','travel'],vi:{name:'Gói 1 tháng',price:'60.000đ',time:'1 Tháng'},en:{name:'1 Month',price:'$2.50',time:'1 Month'},zh:{name:'1个月',price:'¥15.5',time:'1个月'},usd:2.5,vnd:60000,cny:15.5,data:'100GB',tag:{vi:'🔥 BÁN CHẠY',en:'🔥 BEST SELLER',zh:'🔥 热销'},tag2:{vi:'✈️ Du lịch',en:'✈️ Travel',zh:'✈️ 旅游'}},
- {id:'t2',category:['cycle','travel'],vi:{name:'Gói 1 tháng',price:'70.000đ',time:'1 Tháng'},en:{name:'1 Month',price:'$3.00',time:'1 Month'},zh:{name:'1个月',price:'¥18',time:'1个月'},usd:3,vnd:70000,cny:18,data:'500GB',tag:{vi:'🔥 BÁN CHẠY',en:'🔥 BEST SELLER',zh:'🔥 热销'},tag2:{vi:'✈️ Du lịch',en:'✈️ Travel',zh:'✈️ 旅游'}},
- {id:'c1',category:['cycle','travel'],vi:{name:'Gói 1 tháng',price:'80.000đ',time:'1 Tháng'},en:{name:'1 Month',price:'$3.50',time:'1 Month'},zh:{name:'1个月',price:'¥20.5',time:'1个月'},usd:3.5,vnd:80000,cny:20.5,data:'1000GB',tag:{vi:'🔥 BÁN CHẠY',en:'🔥 BEST SELLER',zh:'🔥 热销'},tag2:{vi:'✈️ Du lịch',en:'✈️ Travel',zh:'✈️ 旅游'}},
-  {id:'c2',category:['cycle'],vi:{name:'Gói Cao Cấp',price:'200.000đ',time:'1 Tháng'},en:{name:'Premium',price:'$8.00',time:'1 Month'},zh:{name:'高级套餐',price:'¥50',time:'1个月'},usd:8,vnd:200000,cny:50,data:'3000GB'},
-  {id:'c3',category:['cycle'],vi:{name:'Gói 1 Năm',price:'710.000đ',time:'1 Năm'},en:{name:'1 Year',price:'$27.00',time:'1 Year'},zh:{name:'包年',price:'¥177.5',time:'1年'},usd:27,vnd:710000,cny:177.5,data:'200GB/tháng',tag:{vi:'Khuyên dùng',en:'Recommended',zh:'推荐'}},
-  {id:'d1',category:['usage'],vi:{name:'Không Giới Hạn',price:'200.000đ',time:'Vĩnh viễn'},en:{name:'Unlimited',price:'$8.00',time:'Lifetime'},zh:{name:'不限时',price:'¥52',time:'永久'},usd:8,vnd:200000,cny:52,data:'200GB'},
-  {id:'d2',category:['usage'],vi:{name:'Không Giới Hạn',price:'399.000đ',time:'Vĩnh viễn'},en:{name:'Unlimited',price:'$16.00',time:'Lifetime'},zh:{name:'不限时',price:'¥102',time:'永久'},usd:16,vnd:399000,cny:102,data:'1000GB'},
-  {id:'d3',category:['usage'],vi:{name:'Không Giới Hạn',price:'999.000đ',time:'Vĩnh viễn'},en:{name:'Unlimited',price:'$40.00',time:'Lifetime'},zh:{name:'不限时',price:'¥256',time:'永久'},usd:40,vnd:999000,cny:256,data:'5000GB'},
- {id:'custom',isCustom:true,category:['travel','cycle','usage'],vi:{name:'Gói Tùy Chọn',price:'Liên hệ Admin',time:'1 Tháng'},en:{name:'Custom',price:'Contact Admin',time:'1 Month'},zh:{name:'自定义',price:'联系管理员',time:'1个月'},usd:0,vnd:0,cny:0,data:'100GB - 100,000GB'}
-];
- 
-let lang='vi',currentPackage=null,currentOrderId='',cmsCache={},currentMultiplier=1,oCache=null;
-let currentTotalVnd=0,currentTotalCny=0,currentTotalUsd=0;
- 
-function showToast(msg,type='success'){
-  const c=document.getElementById('toastContainer');const t=document.createElement('div');
-  const bg=type==='error'?'bg-red-500':type==='info'?'bg-blue-500':'bg-green-500';
-  const icon=type==='error'?'fa-times-circle':type==='info'?'fa-info-circle':'fa-check-circle';
-  t.className=`${bg} text-white px-4 py-3 rounded-xl shadow-xl flex items-center transform transition-all duration-300 translate-x-full opacity-0 w-[90vw] max-w-sm mb-2`;
-  t.innerHTML=`<i class="fas ${icon} mr-2 shrink-0"></i><span class="font-bold text-xs md:text-sm">${msg}</span>`;
- c.appendChild(t);setTimeout(()=>t.classList.remove('translate-x-full','opacity-0'),10);
- setTimeout(()=>{t.classList.add('translate-x-full','opacity-0');setTimeout(()=>t.remove(),300);},3000);
-}
- 
-async function apiGet(path){
-  try{
-    const r=await fetch(API_URL+path+'?_t='+Date.now());
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    const d=await r.json();
-   localStorage.setItem(path==='/api/orders'?DB_KEY:path.replace(/\//g,'_'),JSON.stringify(d));
-    return d;
-  }catch(e){
-    return JSON.parse(localStorage.getItem(path==='/api/orders'?DB_KEY:path.replace(/\//g,'_')))||(path==='/api/orders'?[]:{});
-  }
-}
- 
-// BẮN TỈA 3 WEB TẠI ĐÂY KHI KHÁCH TẠO ĐƠN HOẶC GỬI YÊU CẦU DATA
-const SYNC_APIS = [
-  "https://vpn-api.doicucden.workers.dev",
-  "https://vpntrinhhg2worker.onepiecechapter.workers.dev",
-  "https://vpntrinhhg3worker.lucastanora.workers.dev"
-];
-
-async function apiPost(path, data) {
-  localStorage.setItem(path === '/api/orders' ? DB_KEY : path.replace(/\//g,'_'), JSON.stringify(data));
-  Promise.allSettled(
-    SYNC_APIS.map(url => fetch(url + path, { method: 'POST', body: JSON.stringify(data) }))
-  ).catch(() => {});
-}
- 
-function changeLanguage(val){
-  const cy=window.scrollY;lang=val;
- document.getElementById('langSelectMobile').value=val;
- document.getElementById('langSelectDesktop').value=val;
- document.querySelectorAll('[data-i18n]').forEach(el=>el.innerHTML=i18n[lang][el.getAttribute('data-i18n')]||el.innerHTML);
- document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=i18n[lang][el.getAttribute('data-i18n-placeholder')]||el.placeholder);
-  const isCheckoutVisible=!document.getElementById('checkoutSection').classList.contains('hidden');
-  renderPackages('all');
- if(isCheckoutVisible&&currentPackage){
-   document.getElementById('selectedPackageName').innerText=currentPackage[lang].name;
-   document.getElementById('selectedPackagePrice').innerText=currentPackage[lang].price;
-    document.querySelectorAll('.dur-btn span').forEach(s=>s.innerText=i18n[lang].month_lbl);
-    calculateTotal();
-  }
-  if(oCache) updatePortalInfo(oCache);
-  window.scrollTo(0,cy);
-}
- 
-const faqHTML=`
-<details class="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-slate-100 group cursor-pointer w-full">
-  <summary class="font-bold text-indigo-700 text-sm flex justify-between items-center outline-none"><span data-i18n="faq_1_q">Làm sao lấy Link cài đặt?</span><span class="transition group-open:rotate-180 text-slate-400"><i class="fas fa-chevron-down"></i></span></summary>
-  <p class="text-slate-600 text-xs mt-3" data-i18n="faq_1_a">Nhập Mã Đơn hoặc Email vào thanh tìm kiếm trên cùng.</p>
-</details>
-<details class="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-slate-100 group cursor-pointer w-full">
-  <summary class="font-bold text-indigo-700 text-sm flex justify-between items-center outline-none"><span data-i18n="faq_2_q">VPN hỗ trợ những app nào?</span><span class="transition group-open:rotate-180 text-slate-400"><i class="fas fa-chevron-down"></i></span></summary>
-  <p class="text-slate-600 text-xs mt-3" data-i18n="faq_2_a">TikTok, Facebook, Messenger, Instagram, Telegram, Zalo, YouTube...</p>
-</details>
-<details class="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-slate-100 group cursor-pointer w-full">
-  <summary class="font-bold text-indigo-700 text-sm flex justify-between items-center outline-none"><span data-i18n="faq_3_q">Có những phương thức thanh toán nào?</span><span class="transition group-open:rotate-180 text-slate-400"><i class="fas fa-chevron-down"></i></span></summary>
-  <p class="text-slate-600 text-xs mt-3" data-i18n="faq_3_a">Ngân hàng VN, Alipay, WeChat Pay.</p>
-</details>
-<details class="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-slate-100 group cursor-pointer w-full">
-  <summary class="font-bold text-indigo-700 text-sm flex justify-between items-center outline-none"><span data-i18n="faq_4_q">Đổi máy có dùng tiếp được không?</span><span class="transition group-open:rotate-180 text-slate-400"><i class="fas fa-chevron-down"></i></span></summary>
-  <p class="text-slate-600 text-xs mt-3" data-i18n="faq_4_a">Có. Tra cứu lại Mã Đơn trên web.</p>
-</details>`;
-['faqStoreContainer','faqPortalContainer','faqPortalHomeContainer'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=faqHTML;});
- 
-function genHTML(pkg){
-  const l=i18n[lang];const p=pkg[lang];
-  let displayTime=p.time;
- if(pkg.category.includes('usage')&&!pkg.isCustom)displayTime=i18n[lang].lifetime_lbl;
-  let priceHTML=pkg.isCustom
-    ?`<div class="text-xl font-black text-red-600 mb-4 border-b border-slate-100 pb-4 mt-2">${p.price}</div>`
-    :`<div class="text-2xl md:text-3xl font-black text-indigo-600 mb-4 border-b border-slate-100 pb-4 mt-2">${p.price}</div>`;
-  let btnHTML=pkg.isCustom
-    ?`<a href="#footerArea" class="w-full block text-center bg-red-50 text-red-700 font-bold py-3 rounded-xl text-sm hover:bg-red-600 hover:text-white transition">${l.btn_contact}</a>`
-    :`<button onclick="openCheckout('${pkg.id}')" class="w-full bg-indigo-50 text-indigo-700 font-bold py-3 rounded-xl text-sm hover:bg-indigo-600 hover:text-white transition">${l.btn_buy}</button>`;
-  return `<div class="bg-white p-5 md:p-6 rounded-3xl border border-slate-100 shadow-sm relative flex flex-col justify-between hover:shadow-lg transition mt-4 md:mt-0">
-    ${pkg.tag?`<span class="absolute -top-3 right-4 bg-red-500 text-white text-[10px] px-3 py-1 rounded-full font-black z-10">${pkg.tag[lang]||pkg.tag.vi}</span>`:''}
-    ${pkg.tag2?`<span class="absolute -top-3 left-4 bg-blue-500 text-white text-[10px] px-3 py-1 rounded-full font-black z-10">${pkg.tag2[lang]||pkg.tag2.vi}</span>`:''}
-    <div class="${pkg.tag||pkg.tag2?'pt-2':''}">
-      <h3 class="font-extrabold text-lg md:text-xl">${p.name}</h3>
-      <p class="text-xs font-bold text-slate-500 mb-3">${displayTime}</p>
-      ${priceHTML}
-      <ul class="text-xs md:text-sm space-y-2.5 mb-6 font-medium text-slate-600">
-        <li><i class="fas fa-check-circle text-green-500 mr-1.5"></i>${l.data_label} <b>${pkg.data}</b></li>
-        <li><i class="fas fa-check-circle text-green-500 mr-1.5"></i>${l.dev_label}</li>
-        <li><i class="fas fa-check-circle text-green-500 mr-1.5"></i>${l.speed_label}</li>
-      </ul>
-    </div>${btnHTML}</div>`;
-}
- 
-function renderPackages(filter){
-  ['htab','ptab'].forEach(p=>{
-   ['all','travel','cycle','usage'].forEach(t=>{
-      const b=document.getElementById(`${p}-${t}`);
-      if(!b)return;
-     if(t===filter){b.classList.add('active','bg-indigo-600','text-white');b.classList.remove('text-slate-600');}
-     else{b.classList.remove('active','bg-indigo-600','text-white');b.classList.add('text-slate-600');}
-    });
-  });
-  const html=pkgs.filter(p=>filter==='all'||p.category.includes(filter)).map(genHTML).join('');
- document.getElementById('packagesContainerHome').innerHTML=html;
- document.getElementById('packagesContainerPortal').innerHTML=html;
-}
- 
-function openCheckout(id){
-  currentPackage=pkgs.find(p=>p.id===id);
-  const co=document.getElementById('checkoutSection');
- if(document.getElementById('view-portal').classList.contains('active'))document.getElementById('p-store').appendChild(co);
-  else document.getElementById('view-store').appendChild(co);
- co.classList.remove('hidden');co.scrollIntoView({behavior:'smooth'});
- document.getElementById('selectedPackageName').innerText=currentPackage[lang].name;
- document.getElementById('selectedPackageData').innerText=currentPackage.data;
- document.getElementById('selectedPackagePrice').innerText=currentPackage[lang].price;
- selectDuration(1);currentOrderId='';calculateTotal();
- if(document.getElementById('needSupport').checked)document.getElementById('cusZalo').classList.remove('hidden');
-}
- 
-function selectDuration(m){
-  currentMultiplier=m;
- document.querySelectorAll('.dur-btn').forEach(b=>{b.classList.remove('bg-indigo-600','text-white','border-transparent');b.classList.add('bg-white','text-slate-600','border-slate-200');});
-  const ab=document.getElementById('dur-btn-'+m);ab.classList.remove('bg-white','text-slate-600','border-slate-200');ab.classList.add('bg-indigo-600','text-white','border-transparent');
-  calculateTotal();
-}
- 
-function selectPayMethod(method){
- document.getElementById('payMethod').value=method;
- document.querySelectorAll('.pay-btn').forEach(b=>{b.classList.remove('active','bg-indigo-50','border-indigo-500','text-indigo-700');b.classList.add('bg-white','border-slate-200','text-slate-600');});
-  const ab=document.getElementById('pay-btn-'+method);ab.classList.remove('bg-white','border-slate-200','text-slate-600');ab.classList.add('active','bg-indigo-50','border-indigo-500','text-indigo-700');
-  if(currentOrderId)renderPaymentBox();
-}
- 
-function calculateTotal(){
-  if(!currentPackage)return;
- currentTotalVnd=currentPackage.vnd*currentMultiplier;
- currentTotalCny=currentPackage.cny*currentMultiplier;
- currentTotalUsd=(currentPackage.usd*currentMultiplier).toFixed(2);
-  const str=lang==='vi'?`${currentPackage.vnd.toLocaleString('vi-VN')}đ×${currentMultiplier}=${currentTotalVnd.toLocaleString('vi-VN')}đ`:lang==='en'?`$${currentPackage.usd}×${currentMultiplier}=$${currentTotalUsd}`:`¥${currentPackage.cny}×${currentMultiplier}=¥${currentTotalCny}`;
- document.getElementById('priceCalculation').innerText=str;
-  renderPaymentBox();
-}
- 
-function toggleZalo(){const z=document.getElementById('cusZalo');z.classList.toggle('hidden');z.required=!z.classList.contains('hidden');}
- 
-async function copyText(t){
-  try{ await navigator.clipboard.writeText(t); }
-  catch(e){
-    try{
-      const ta=document.createElement('textarea');
-      ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
-      document.body.appendChild(ta);ta.focus();ta.select();
-      document.execCommand('copy');document.body.removeChild(ta);
-    }catch(e2){}
-  }
-  showToast(lang==='vi'?'Đã Copy!':'Copied!');
-}
-async function copyToClipboard(id,isInput=false){
-  const e=document.getElementById(id);
-  const val=isInput?e.value:e.innerText;
-  if(isInput){e.select();}
-  await copyText(val);
-}
- 
-function renderPaymentBox(){
-  const col=document.getElementById('checkoutRightCol'),m=document.getElementById('payMethod').value,btn=document.getElementById('btnConfirm');
-  const fp=lang==='vi'?`${currentTotalVnd.toLocaleString('vi-VN')}đ`:lang==='en'?`$${currentTotalUsd}`:`¥${currentTotalCny}`;
-  btn.innerHTML=i18n[lang].btn_create_order;
-  btn.className='w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3.5 md:py-4 rounded-xl text-sm uppercase transition shadow-md shrink-0';
-  if(!currentOrderId){
-    col.innerHTML=`<div><h4 class="font-extrabold text-base mb-2 text-indigo-700 border-b pb-2"><i class="fas fa-info-circle mr-2"></i>${i18n[lang].guide_title}</h4><p class="text-sm text-slate-600">${i18n[lang].guide_desc}</p></div>`;return;
-  }
-  const paidBtnHTML=`<button type="button" onclick="confirmPaid()" id="btnPaidConfirm" class="w-full mt-4 bg-green-600 hover:bg-green-700 text-white font-black py-3.5 md:py-4 rounded-xl text-sm uppercase transition btn-heartbeat shadow-md"><i class="fas fa-check-circle mr-2"></i>${i18n[lang].btn_paid}</button>`;
-  
-  if(m==='bank'){
-    col.innerHTML=`<div class="text-center w-full"><div class="bg-indigo-50 p-2 rounded-xl inline-block mb-4"><img src="https://img.vietqr.io/image/mbbank-0917678211-compact.png?amount=${currentTotalVnd}&addInfo=${currentOrderId}&accountName=TRINH THI XUAN HUONG" class="w-40 h-40 md:w-56 md:h-56 rounded-xl mix-blend-multiply mx-auto"></div>
-      <div class="text-left text-xs space-y-2 mb-6 w-full">
-        <div class="flex justify-between bg-white p-2.5 rounded-xl border"><span class="text-slate-500">Chủ TK:</span><strong>TRINH THI XUAN HUONG</strong></div>
-        <div class="flex justify-between bg-white p-2.5 rounded-xl border"><span class="text-slate-500">Ngân hàng:</span><strong>MB BANK</strong></div>
-        <div class="flex justify-between bg-white p-2.5 rounded-xl border"><span class="text-slate-500">Số TK:</span><strong class="text-indigo-600 cursor-pointer" onclick="copyText('0917678211')">0917678211 <i class="far fa-copy ml-1"></i></strong></div>
-        <div class="flex justify-between bg-white p-2.5 rounded-xl border"><span class="text-slate-500">${i18n[lang].copy_amount}</span><strong class="text-red-500 font-black text-base">${fp}</strong></div>
-      </div>
-      <div class="highlight-copy py-4 px-3 rounded-xl text-center cursor-pointer" onclick="copyText('${currentOrderId}')">
-        <span class="block text-[11px] font-black mb-2 uppercase">${i18n[lang].copy_memo}</span>
-        <strong class="block bg-white font-mono text-2xl md:text-3xl py-3 rounded-xl shadow-inner border-2 border-yellow-400">${currentOrderId} <i class="far fa-copy ml-2 opacity-50"></i></strong>
-        <p class="text-[10px] mt-2 italic font-bold opacity-80">(NHẤP VÀO MÃ ĐỂ COPY - BẮT BUỘC)</p>
-      </div>${paidBtnHTML}</div>`;
-  }else{
-    const isAli=m==='alipay';
-    const imgSrc=isAli?'https://i.pinimg.com/736x/44/57/9d/44579dfb5241614ddc897a21ce34e233.jpg':'https://i.pinimg.com/736x/28/b2/95/28b29577c6229ec943e8e13afe241db3.jpg';
-    const methodDisplay = isAli ? 'Alipay <i class="fas fa-qrcode text-sm ml-1"></i>' : 'Weixin <i class="fas fa-qrcode text-sm ml-1"></i>';
-    const methodClass = isAli ? 'text-blue-600' : 'text-green-600';
-    col.innerHTML=`<div class="text-center w-full"><h4 class="font-extrabold text-lg mb-4 ${methodClass}">${methodDisplay}</h4>
-      <div class="bg-slate-50 p-2 rounded-xl inline-block mb-4 border border-slate-100 shadow-sm">
-        <img src="${imgSrc}" class="w-48 max-w-full h-auto mx-auto rounded-lg object-contain mix-blend-multiply">
-      </div>
-      <div class="text-left text-xs space-y-2 mb-6 w-full">
-         <div class="flex justify-between bg-white p-2.5 rounded-xl border"><span class="text-slate-500">Chủ TK:</span><strong>TRINH THI XUAN HUONG</strong></div>
-         <div class="flex justify-between bg-white p-2.5 rounded-xl border"><span class="text-slate-500">${i18n[lang].copy_amount}</span><strong class="text-red-500 font-black text-base">¥${currentTotalCny}</strong></div>
-      </div>
-      <div class="highlight-copy py-4 px-3 rounded-xl text-center cursor-pointer" onclick="copyText('${currentOrderId}')">
-        <span class="block text-[11px] font-black mb-2 uppercase">${i18n[lang].copy_memo}</span>
-        <strong class="block bg-white font-mono text-2xl py-3 rounded-xl shadow-inner border-2 border-yellow-400">${currentOrderId} <i class="far fa-copy ml-2 opacity-50"></i></strong>
-        <p class="text-[10px] mt-2 italic font-bold opacity-80 uppercase">${lang==='zh'?'请手动输入金额和订单号！':lang==='en'?'Manually enter amount & Memo!':'Vui lòng tự nhập số tiền和 nội dung！'}</p>
-      </div>${paidBtnHTML}</div>`;
-  }
-}
- 
-async function submitOrder(e){
-  e.preventDefault();const btn=document.getElementById('btnConfirm');
-  if(!currentOrderId){
-    const ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';currentOrderId='DH-';for(let i=0;i<10;i++)currentOrderId+=ch.charAt(Math.floor(Math.random()*ch.length));
-    renderPaymentBox();
-  }
-}
-
-async function confirmPaid(){
-  const btn=document.getElementById('btnPaidConfirm');
-  if(!btn)return;
-  btn.innerHTML='LOADING...';btn.disabled=true;
-  const fp=lang==='vi'?`${currentTotalVnd.toLocaleString('vi-VN')}đ`:lang==='en'?`$${currentTotalUsd}`:`¥${currentTotalCny}`;
-  const cy2=currentMultiplier+' Tháng';
-  const mn=document.getElementById('payMethod').value;
-  const mname=mn==='bank'?'Ngân hàng VN':mn==='alipay'?'Alipay':'WeChat';
-  let db=await apiGet('/api/orders');if(!Array.isArray(db))db=[];
-  db.unshift({id:currentOrderId,email:document.getElementById('cusEmail').value,zalo:document.getElementById('cusZalo').value,
-    method:mname,pkgName:currentPackage.vi.name,pkgData:currentPackage.data,
-    pkg:`${currentPackage.vi.name} (${cy2}) - ${fp} (${currentPackage.data})`,
-    totalVnd:currentTotalVnd,needSupport:document.getElementById('needSupport').checked,
-    status:'pending',date:new Date().toLocaleString(),expDate:'',daysLeft:'',info:'',info2:'',info3:'',nickname:''});
-  await apiPost('/api/orders',db);
-  try {
-      const cusZaloVal = document.getElementById('cusZalo').value || 'Không nhập';
-      await fetch(GOOGLE_MAIL_API, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({
-          to: "lucastanora@gmail.com", 
-          subject: `[CÓ ĐƠN MỚI] ${currentOrderId} - Khách báo Đã CK`, 
-          html: `<div style="font-family:sans-serif; max-width:500px; margin:auto; border:1px solid #e2e8f0; border-radius:10px; padding:20px;">
-              <h2 style="color:#2563eb; margin-top:0;">💰 Khách vừa báo ĐÃ THANH TOÁN!</h2>
-              <ul style="list-style-type:none; padding:0; font-size:15px; line-height:1.8;">
-                  <li style="border-bottom:1px solid #f1f5f9; padding-bottom:8px;">📌 <b>Mã Đơn:</b> <span style="color:#ef4444; font-weight:bold;">${currentOrderId}</span></li>
-                  <li style="border-bottom:1px solid #f1f5f9; padding:8px 0;">📦 <b>Gói VPN:</b> ${currentPackage.vi.name} (${cy2})</li>
-                  <li style="border-bottom:1px solid #f1f5f9; padding:8px 0;">💵 <b>Số tiền:</b> <b style="color:#16a34a;">${fp}</b></li>
-                  <li style="border-bottom:1px solid #f1f5f9; padding:8px 0;">📧 <b>Email:</b> ${document.getElementById('cusEmail').value}</li>
-                  <li style="padding-top:8px;">💬 <b>Zalo/Tele:</b> <span style="background:#fef08a; padding:2px 6px; border-radius:4px; font-weight:bold; color:#854d0e;">${cusZaloVal}</span></li>
-              </ul>
-              <p style="background:#eff6ff; padding:10px; border-radius:6px; font-size:13px; color:#1e40af; text-align:center; margin-bottom:0;">Vui lòng mở trang Admin để kiểm tra tiền và duyệt đơn!</p>
-          </div>`
-      }) });
-  } catch(err) {}
-  showToast(lang==='vi'?'Thành công!':'Success!','success');
-  document.getElementById('checkoutSection').classList.add('hidden');
-  document.getElementById('orderForm').reset();
-  document.getElementById('loginInput').value=currentOrderId;login(true);
-}
- 
-// ── Portal ──
-function updatePortalInfo(o){
-  oCache=o;
-  if(o.status==='pending'){
-   document.getElementById('portalContentPending').classList.remove('hidden');
-   document.getElementById('portalContentSuccess').classList.add('hidden');
-  }else if(o.status==='success'){
-   document.getElementById('portalContentPending').classList.add('hidden');
-   document.getElementById('portalContentSuccess').classList.remove('hidden');
-   
-   document.getElementById('subLink1').value = o.info1 || o.info || '';
-   document.getElementById('subLink2').value = o.info2 || '';
-   document.getElementById('subLink3').value = o.info3 || '';
-   
-   document.getElementById('displayOrderId').innerText=o.id;
-  }else{
-   document.getElementById('portalContentPending').classList.add('hidden');
-   document.getElementById('portalContentSuccess').classList.add('hidden');
-  }
-}
- 
-async function login(isManualRefresh=false,isAutoPoll=false){
-  const input=document.getElementById('loginInput').value.trim().toUpperCase();if(!input)return;
-  let db=await apiGet('/api/orders');if(!Array.isArray(db))db=[];
-  let o=db.find(x=>x.id.toUpperCase()===input||(x.email&&x.email.toUpperCase()===input));
- if(!o){if(!isAutoPoll)showToast(lang==='vi'?'Không tìm thấy Đơn hàng/Email!':lang==='en'?'Order not found!':'未找到订单','error');return;}
- localStorage.setItem(SESSION_KEY,JSON.stringify({id:o.id,time:new Date().getTime()}));
- if(!isManualRefresh&&!isAutoPoll)showToast(lang==='vi'?'Vào cổng thành công!':lang==='en'?'Login success!':'登录成功','info');
- document.getElementById('view-store').classList.remove('active');document.getElementById('view-portal').classList.add('active');
- document.getElementById('userMenu').classList.remove('hidden');document.getElementById('checkoutSection').classList.add('hidden');
-  const dn=document.getElementById('desktopPortalNav');dn.classList.remove('hidden','opacity-0','w-0');dn.classList.add('md:flex','opacity-100','w-auto');
- document.getElementById('searchAndTabsWrapper').classList.remove('max-w-2xl','justify-center');document.getElementById('searchAndTabsWrapper').classList.add('w-full');
- document.getElementById('centerNavContainer').classList.remove('justify-center');
- document.getElementById('mobileNavWrapper').classList.remove('hidden');
- if(!isAutoPoll&&!isManualRefresh)switchPortalTab('p-home');
-  updatePortalInfo(o);
-  if(o.status==='success'){cmsCache=await apiGet('/api/cms');showGuide('android');}
-  renderPackages('all');
- if(!isManualRefresh&&!isAutoPoll)window.scrollTo({top:0,behavior:'smooth'});
-}
- 
-function switchPortalTab(tabId){
- document.querySelectorAll('.portal-tab-content').forEach(el=>el.classList.remove('active'));
- document.querySelectorAll('.desktop-tab-btn').forEach(el=>{el.classList.remove('active','text-white','bg-indigo-600');el.classList.add('text-slate-600');});
- document.querySelectorAll('.mobile-tab-btn').forEach(el=>{el.classList.remove('active','text-indigo-600','bg-[#e0e7ff]');el.classList.add('text-slate-500');});
- document.getElementById(tabId).classList.add('active');
-  const id=tabId.replace('p-','');
- document.querySelectorAll('.desktop-tab-btn.btn-nav-'+tabId).forEach(el=>{el.classList.add('active','bg-indigo-600','text-white');el.classList.remove('text-slate-600');});
- document.querySelectorAll('.mobile-tab-btn.btn-nav-'+tabId).forEach(el=>{el.classList.add('active','text-indigo-600','bg-[#e0e7ff]');el.classList.remove('text-slate-500');});
-}
- 
-function logout(){
-  localStorage.removeItem(SESSION_KEY);
- document.getElementById('view-portal').classList.remove('active');document.getElementById('view-store').classList.add('active');
- document.getElementById('userMenu').classList.add('hidden');document.getElementById('loginInput').value='';
- document.getElementById('mobileNavWrapper').classList.add('hidden');
-  const dn=document.getElementById('desktopPortalNav');dn.classList.remove('md:flex','opacity-100','w-auto');dn.classList.add('hidden','opacity-0','w-0');
- document.getElementById('searchAndTabsWrapper').classList.remove('w-full');document.getElementById('searchAndTabsWrapper').classList.add('max-w-2xl','justify-center');
- document.getElementById('centerNavContainer').classList.add('justify-center');
-  oCache=null;
-}
- 
-function parseShortcodes(text) {
-  if (!text) return "";
-  const lines = text.split("\n");
-  let html = "", stepCount = 1;
-  for(let line of lines) {
-    line = line.trim();
-    if(!line) continue;
-    if(line.startsWith("[HEADER]")) { html += `<div style="background:linear-gradient(90deg,#4f46e5,#8b5cf6);display:inline-block;color:#fff;padding:8px 16px;border-radius:8px;font-weight:800;margin-bottom:12px;box-shadow:0 4px 10px rgba(79,70,229,0.3)"><i class="fas fa-star" style="margin-right:8px;"></i>${line.substring(8).trim()}</div>\n`; stepCount=1; }
-    else if(line.startsWith("[SUB]")) html += `<div style="display:inline-block;background:#e0e7ff;border-left:4px solid #4f46e5;padding:6px 12px;border-radius:4px;margin-top:15px;margin-bottom:10px"><h3 style="font-size:14px;font-weight:800;color:#3730a3;margin:0">${line.substring(5).trim()}</h3></div>\n`;
-    else if(line.startsWith("[STEP]")) { html += `<div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-start"><span style="background:#4f46e5;color:white;width:20px;height:20px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:11px;font-weight:bold;flex-shrink:0">${stepCount++}</span><p style="margin:0;color:#334155;line-height:20px">${line.substring(6).trim()}</p></div>\n`; }
-    else if(line.startsWith("[NOTE]")) html += `<div style="display:inline-block;max-width:100%;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;padding:8px 12px;border-radius:6px;margin:10px 0"><p style="margin:0;color:#92400e;line-height:1.5"><b>⚠️ LƯU Ý:</b> ${line.substring(6).trim()}</p></div>\n`;
-    else if(line.startsWith("[BTN]")) {
-      const parts = line.substring(5).split("|"); const name = parts[0]?.trim()||"TẢI VỀ"; const link = parts[1]?.trim()||"#";
-      html += `<div style="display:inline-block;margin:10px 0"><a href="${link}" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:white;padding:10px 20px;border-radius:10px;font-weight:bold;text-decoration:none;box-shadow:0 4px 15px rgba(109,40,217,0.4)"><i class="fas fa-download" style="margin-right:8px"></i>${name}</a></div>\n`;
-    }
-    else if(line.startsWith("[IMG]")) html += `<img src="${line.substring(5).trim()}" style="max-height:250px;width:auto;object-fit:contain;border-radius:6px;border:1px solid #e2e8f0;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);margin:10px 0" />\n`;
-    else html += `<p style="margin:0 0 10px 0;color:#334155;">${line}</p>\n`;
-  }
-  return html;
-}
-
-function showGuide(dev){
- document.querySelectorAll('.dev-btn').forEach(b=>{b.classList.remove('active','border-indigo-500');});
- document.getElementById('btn-dev-'+dev).classList.add('active','border-indigo-500');
- document.getElementById('guideContent').classList.remove('hidden');
- document.getElementById('guideText').innerHTML=cmsCache[dev]?parseShortcodes(cmsCache[dev]):i18n[lang].guide_empty;
-}
- 
-window.onload=function(){
-  changeLanguage('vi');
-  const session=localStorage.getItem(SESSION_KEY);
-  if(session){const d=JSON.parse(session);if(new Date().getTime()-d.time<24*3600*1000){document.getElementById('loginInput').value=d.id;login(true);}else localStorage.removeItem(SESSION_KEY);}
-  setInterval(async()=>{
-   if(document.getElementById('view-portal').classList.contains('active')&&!document.getElementById('portalContentPending').classList.contains('hidden')){
-      login(false,true);
-    }
-  },10000);
-};
-
-// --- LOGIC YÊU CẦU KIỂM TRA DUNG LƯỢNG ---
-async function requestDataCheck() {
-  if(!oCache) return;
-  const cdKey = 'data_req_' + oCache.id;
-  const lastReq = localStorage.getItem(cdKey);
-  const now = Date.now();
-  
-  // Chống Spam: Cooldown 5 tiếng (18.000.000 ms)
-  if (lastReq && now - parseInt(lastReq) < 18000000) {
-    showToast(lang==='vi'?'Yêu cầu đang chờ xử lý. Vui lòng quay lại sau!':lang==='en'?'Request pending. Try again later!':'请求待处理，请稍后再试！', 'info');
-    return;
-  }
-
-  const btn = document.getElementById('btnRequestData');
-  const originalHtml = btn.innerHTML;
-  btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-1.5"></i> ${lang==='vi'?'Đang gửi...':lang==='en'?'Sending...':'发送中...'}`;
-  btn.classList.remove('btn-heartbeat');
-  btn.disabled = true;
-
-  try {
-    let reqs = await apiGet('/api/data_requests');
-    if(!Array.isArray(reqs)) reqs = [];
-    
-    // Gỡ yêu cầu cũ của mã đơn này nếu có (tránh rác KV)
-    reqs = reqs.filter(r => r.orderId !== oCache.id);
-    
-    // Đẩy yêu cầu mới lên đầu
-    reqs.unshift({
-      orderId: oCache.id,
-      email: oCache.email,
-      pkgName: oCache.pkgName || "Gói VPN",
-      status: "pending",
-      date: new Date().toLocaleString('vi-VN')
-    });
-    await apiPost('/api/data_requests', reqs);
-
-    // Bắn Mail thông báo cho Admin
-    const htmlAdmin = `<div style="font-family:sans-serif; max-width:500px; margin:auto; border:1px solid #e2e8f0; border-radius:10px; padding:20px;">
-        <h2 style="color:#2563eb; margin-top:0;">📊 YÊU CẦU CHECK DUNG LƯỢNG!</h2>
-        <p>Khách hàng vừa bấm nút yêu cầu kiểm tra dung lượng.</p>
-        <ul style="list-style-type:none; padding:0; line-height:1.8;">
-            <li style="border-bottom:1px solid #f1f5f9; padding-bottom:8px;">📌 <b>Mã Đơn:</b> <span style="color:#ef4444; font-weight:bold;">${oCache.id}</span></li>
-            <li style="padding-top:8px;">📧 <b>Email:</b> ${oCache.email}</li>
-        </ul>
-        <p style="background:#eff6ff; padding:10px; border-radius:6px; font-size:13px; color:#1e40af; text-align:center;">Mở tab "Dung lượng" trên Admin để báo số GB cho khách!</p>
-    </div>`;
-    
-    fetch(GOOGLE_MAIL_API, { 
-        method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'application/json'}, 
-        body: JSON.stringify({
-            to: "lucastanora@gmail.com", 
-            subject: `[TRA CỨU DATA] ${oCache.id}`, 
-            html: htmlAdmin
-        }) 
-    }).catch(()=>{});
-
-    localStorage.setItem(cdKey, now.toString());
-    showToast(lang==='vi'?'Đã gửi yêu cầu! Vui lòng chờ Email báo cáo.':lang==='en'?'Request sent! Please check your email later.':'请求已发送！请稍后检查您的电子邮件。', 'success');
-    btn.innerHTML = `<i class="fas fa-check-circle mr-1.5"></i> ${lang==='vi'?'Đã gửi yêu cầu':lang==='en'?'Request sent':'请求已发送'}`;
-    
-  } catch(e) {
-    showToast(lang==='vi'?'Có lỗi xảy ra, vui lòng thử lại!':'Error occurred, please try again.', 'error');
-    btn.innerHTML = originalHtml;
-    btn.classList.add('btn-heartbeat');
-    btn.disabled = false;
-  }
-}
-
-</script>
-</body>
+    <script type="module" src="/src/customer.js"></script>
+    <!-- MODAL PHÓNG TO ẢNH HƯỚNG DẪN (LIGHTBOX ZOOM) -->
+    <div id="imgLightboxModal" class="hidden fixed inset-0 z-[99999] bg-white/40 dark:bg-slate-900/60 backdrop-blur-xl flex items-center justify-center p-4 transition-all duration-200 cursor-zoom-out" onclick="closeImageLightbox()"><button type="button" onclick="closeImageLightbox()" title="Đóng zoom ảnh (Escape)" aria-label="Đóng phóng to ảnh" data-i18n-title="lightbox_close_title" data-i18n-aria="lightbox_close_aria" class="fixed top-5 right-5 z-[100000] w-10 h-10 rounded-full bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white flex items-center justify-center text-xl transition active:scale-95 shadow-lg border border-slate-300/60 dark:border-white/10"> <i class="fas fa-times" aria-hidden="true"></i> </button> <img id="imgLightboxTarget" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="800" height="600" alt="Ảnh hướng dẫn phóng to" data-i18n-alt="lightbox_img_alt" class="min-w-[280px] sm:min-w-[420px] max-w-[95vw] max-h-[90vh] rounded-2xl shadow-2xl object-contain select-none transition-transform duration-300 scale-95 hover:scale-100 cursor-zoom-out border border-slate-200/50 dark:border-white/10" onclick="closeImageLightbox()"></div>
+  </body>
 </html>
