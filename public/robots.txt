@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/admin/
 
-Sitemap: https://vpntrinhhg3.pages.dev/sitemap.xml
+Sitemap: https://vpntrinhhg.pages.dev/sitemap.xml
