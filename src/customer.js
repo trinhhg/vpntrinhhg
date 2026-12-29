@@ -294,7 +294,7 @@ let TR = { vi: {}, en: {}, zh: {}, version: '' };
 const TR_KEY = 'vpn_tr_cache_v1';
 const SEO_DEFAULT_TITLE = t('seo_default_title', 'vi');
 const SEO_DEFAULT_DESC = t('seo_default_desc', 'vi');
-const SEO_BASE_ORIGIN = 'https://vpntrinhhg3.pages.dev';
+const SEO_BASE_ORIGIN = 'https://vpntrinhhg.pages.dev';
 let lastSeoOpts = null;
 
 function resolveSeoOrigin() {
@@ -3891,7 +3891,7 @@ function preloadStaticPaymentQrs() {
       ? 'https://i.pinimg.com/736x/44/57/9d/44579dfb5241614ddc897a21ce34e233.jpg'
       : 'https://i.pinimg.com/736x/28/b2/95/28b29577c6229ec943e8e13afe241db3.jpg';
     const candidates = isLocalDevOrigin()
-      ? [localUrl, `https://vpntrinhhg3.pages.dev/assets/qr/${fileName}`, pinUrl]
+      ? [localUrl, `https://vpntrinhhg.pages.dev/assets/qr/${fileName}`, pinUrl]
       : [localUrl, pinUrl];
     let idx = 0;
     const probe = () => {
