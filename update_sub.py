@@ -179,7 +179,10 @@ KITTY_RULES = [
     "DOMAIN,dns.cloudflare.com,VPN Trinh Hg",
     "DOMAIN,m1.tohno-1.top,DIRECT",
     "DOMAIN-SUFFIX,tohno-1.top,DIRECT",
+    "DOMAIN,m1.tohno-2.top,DIRECT",
+    "DOMAIN-SUFFIX,tohno-2.top,DIRECT",
     "DOMAIN-SUFFIX,oh-node.com,DIRECT",
+    "DST-PORT,123,DIRECT",
     # 2. Mạng nội bộ Private
     "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
     "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
@@ -659,7 +662,7 @@ DJJC_RULES = [
     "DOMAIN,injections.adguard.org,DIRECT", "DOMAIN,local.adguard.org,DIRECT",
     "DOMAIN-SUFFIX,local,DIRECT", "IP-CIDR,127.0.0.0/8,DIRECT",
     "IP-CIDR,172.16.0.0/12,DIRECT", "IP-CIDR,192.168.0.0/16,DIRECT",
-    "IP-CIDR,10.0.0.0/8,DIRECT", "IP-CIDR,100.64.0.0/10,DIRECT",
+    "IP-CIDR,10.0.0.0/8,DIRECT", "IP-CIDR,17.0.0.0/8,DIRECT", "IP-CIDR,100.64.0.0/10,DIRECT",
     "IP-CIDR,224.0.0.0/4,DIRECT", "IP-CIDR6,fe80::/10,DIRECT",
     "DOMAIN-SUFFIX,cn,DIRECT", "DOMAIN-KEYWORD,-cn,DIRECT",
     "GEOIP,CN,DIRECT", "MATCH,VPN Trinh Hg"
@@ -690,9 +693,16 @@ def merge_subscription_rules(*rule_lists) -> list:
                 specific.append(r)
     return specific + directs + geoips + ["MATCH,VPN Trinh Hg"]
 
-KITTY_RULES = merge_subscription_rules(KITTY_RULES)
-LIANGXIN_RULES = merge_subscription_rules(LIANGXIN_RULES)
-DJJC_RULES = merge_subscription_rules(DJJC_RULES)
+P2P_DIRECT_RULES = [
+    "PROCESS-NAME,qbittorrent.exe,DIRECT", "PROCESS-NAME,qbittorrent,DIRECT", "PROCESS-NAME,qbittorrent-nox,DIRECT",
+    "PROCESS-NAME,BitComet.exe,DIRECT", "PROCESS-NAME,uTorrent.exe,DIRECT", "PROCESS-NAME,BitTorrent.exe,DIRECT",
+    "PROCESS-NAME,Transmission,DIRECT", "PROCESS-NAME,transmission-qt.exe,DIRECT", "PROCESS-NAME,transmission-daemon,DIRECT",
+    "PROCESS-NAME,Thunder.exe,DIRECT", "PROCESS-NAME,tailscaled.exe,DIRECT", "PROCESS-NAME,tailscaled,DIRECT",
+    "PROCESS-NAME,zerotier-one_x64.exe,DIRECT", "PROCESS-NAME,zerotier-one,DIRECT",
+]
+KITTY_RULES = merge_subscription_rules(KITTY_RULES, P2P_DIRECT_RULES)
+LIANGXIN_RULES = merge_subscription_rules(LIANGXIN_RULES, P2P_DIRECT_RULES)
+DJJC_RULES = merge_subscription_rules(DJJC_RULES, P2P_DIRECT_RULES)
 COMBO_RULES = merge_subscription_rules(LIANGXIN_RULES, DJJC_RULES)
 COMBO_ALL_RULES = merge_subscription_rules(LIANGXIN_RULES, DJJC_RULES, KITTY_RULES)
 
@@ -767,6 +777,8 @@ def parse_vless(uri: str) -> dict | None:
             ro = {}
             if p.get("pbk"): ro["public-key"] = p["pbk"]
             if p.get("sid"): ro["short-id"]   = p["sid"]
+            if str(p.get("pq") or p.get("support-x25519mlkem768") or "").lower() in ("1", "true"):
+                ro["support-x25519mlkem768"] = True
             if ro: proxy["reality-opts"] = ro
         if net == "ws":
             proxy["network"] = "ws"
@@ -855,8 +867,8 @@ def proxy_to_singbox_outbound(p: dict) -> dict | None:
             if p.get("reality-opts"):
                 tls["reality"] = {
                     "enabled":    True,
-                    "public_key": p["reality-opts"].get("public-key", ""),
-                    "short_id":   p["reality-opts"].get("short-id", "")
+                    "public_key": str(p["reality-opts"].get("public-key", "")),
+                    "short_id":   str(p["reality-opts"].get("short-id", ""))
                 }
             out["tls"] = tls
         if p.get("network") == "ws":
@@ -879,7 +891,7 @@ def proxy_to_singbox_outbound(p: dict) -> dict | None:
         hop = p.get("mport") or p.get("ports")
         if hop:
             out["server_ports"] = [x.strip().replace("-", ":") for x in str(hop).split(",") if x.strip()]
-        tls = {"enabled": True, "insecure": bool(p.get("skip-cert-verify"))}
+        tls = {"enabled": True, "insecure": bool(p.get("skip-cert-verify") or normalize_hex_fp(p.get("fingerprint")))}
         if p.get("sni"):  tls["server_name"] = p["sni"]
         if p.get("alpn"): tls["alpn"] = p["alpn"] if isinstance(p["alpn"], list) else [x.strip() for x in str(p["alpn"]).split(",") if x.strip()]
         out["tls"] = tls
@@ -1008,7 +1020,7 @@ def build_singbox_full(proxy_list: list, mode: str) -> str:
     ]
 
     # ── Route rules — gom nhóm theo outbound ──────────────────────────────
-    dir_d, dir_s, dir_k, dir_ip, dir_geo = [], [], [], [], []
+    dir_d, dir_s, dir_k, dir_ip, dir_geo, dir_proc, dir_port = [], [], [], [], [], [], []
     prx_d, prx_s, prx_k, prx_ip         = [], [], [], []
     blk_d, blk_s, blk_k                 = [], [], []
 
@@ -1027,6 +1039,10 @@ def build_singbox_full(proxy_list: list, mode: str) -> str:
             (dir_ip if is_dir else prx_ip).append(value)
         elif rtype == "GEOIP":
             if is_dir: dir_geo.append(value.lower())
+        elif rtype == "PROCESS-NAME" and is_dir:
+            dir_proc.append(value)
+        elif rtype == "DST-PORT" and is_dir and value.isdigit():
+            dir_port.append(int(value))
 
     route_rules = [
         {"protocol": "dns", "outbound": "dns-out"}
@@ -1050,6 +1066,8 @@ def build_singbox_full(proxy_list: list, mode: str) -> str:
         if dir_s: r["domain_suffix"]  = dir_s
         if dir_k: r["domain_keyword"] = dir_k
         route_rules.append(r)
+    if dir_proc: route_rules.append({"process_name": dir_proc, "outbound": "direct"})
+    if dir_port: route_rules.append({"port": dir_port, "outbound": "direct"})
     if dir_ip:  route_rules.append({"ip_cidr": dir_ip, "outbound": "direct"})
     if dir_geo: route_rules.append({"geoip":   dir_geo, "outbound": "direct"})
     else:       route_rules.append({"geoip": ["cn"], "outbound": "direct"})
@@ -1372,6 +1390,7 @@ def proxy_to_uri(p: dict) -> str:
             qp.append("security=reality")
             qp.append(f"pbk={urllib.parse.quote(str(ro['public-key']), safe='')}")
             if ro.get("short-id"): qp.append(f"sid={urllib.parse.quote(str(ro['short-id']), safe='')}")
+            if ro.get("support-x25519mlkem768"): qp.append("pq=1")
         elif p.get("tls"):
             qp.append("security=tls")
             if p.get("skip-cert-verify"): qp.append("insecure=1")
@@ -1404,6 +1423,7 @@ def group_to_inline(g: dict) -> str:
     if "url"      in g: line += f", url: {_q(g['url'])}"
     if "interval" in g: line += f", interval: {g['interval']}"
     if "tolerance" in g: line += f", tolerance: {g['tolerance']}"
+    if "lazy" in g:      line += f", lazy: {str(g['lazy']).lower()}"
     return line + " }"
 
 def build_yaml(proxy_list: list, mode: str) -> str:
@@ -1429,7 +1449,7 @@ def build_yaml(proxy_list: list, mode: str) -> str:
             {"name": "Auto Select", "type": "url-test",
              "proxies": real_names,
              "url": "http://cp.cloudflare.com/generate_204",
-             "interval": 300, "tolerance": 50},
+             "interval": 300, "tolerance": 50, "lazy": True},
         ]
     elif kind == "combo_kitty":
         groups = [
@@ -1438,7 +1458,7 @@ def build_yaml(proxy_list: list, mode: str) -> str:
             {"name": "Auto Select", "type": "url-test",
              "proxies": real_names,
              "url": "http://cp.cloudflare.com/generate_204",
-             "interval": 300, "tolerance": 50},
+             "interval": 300, "tolerance": 50, "lazy": True},
             {"name": "Fallback", "type": "fallback",
              "proxies": real_names,
              "url": "http://cp.cloudflare.com/generate_204",
@@ -1451,18 +1471,33 @@ def build_yaml(proxy_list: list, mode: str) -> str:
             {"name": "Auto Select", "type": "url-test",
              "proxies": real_names,
              "url": "http://www.gstatic.com/generate_204",
-             "interval": 86400, "tolerance": 50},
+             "interval": 86400, "tolerance": 50, "lazy": True},
             {"name": "Fallback", "type": "fallback",
              "proxies": real_names,
              "url": "http://www.gstatic.com/generate_204",
              "interval": 7200},
         ]
 
+    sniffer_str = "\n".join([
+        "sniffer:",
+        "  enable: true",
+        "  force-dns-mapping: true",
+        "  override-destination: true",
+        "  parse-pure-ip: true",
+        '  skip-domain: ["Mijia Cloud", "+.apple.com"]',
+        "  sniff:",
+        '    HTTP: { ports: [80, "8080-8880"] }',
+        "    TLS: { ports: [443, 8443] }",
+        "    QUIC: { ports: [443, 8443] }",
+    ])
     lines = [
         "mixed-port: 7890", "allow-lan: false", "bind-address: '*'",
         "mode: rule", "log-level: info",
         "external-controller: '127.0.0.1:9090'",
         "unified-delay: true", "tcp-concurrent: true",
+        f"ipv6: {'false' if kind == 'kitty' else 'true'}",
+        "keep-alive-idle: 15", "keep-alive-interval: 30",
+        sniffer_str,
     ]
     lines.append(dns_clash)
     lines.append("proxies:")
@@ -1486,48 +1521,182 @@ def build_yaml(proxy_list: list, mode: str) -> str:
     return result
 
 
+REGION_FLAG_RULES = [
+    (re.compile(r"香港|hong\s*kong|(?<![a-zA-Z])hk(?![a-zA-Z])", re.IGNORECASE), "🇭🇰", "HK"),
+    (re.compile(r"[台臺][湾灣]|台北|臺北|新北|高雄|台中|臺中|台南|臺南|桃园|桃園|彰化|新竹|基隆|嘉义|嘉義|taiwan|(?<![a-zA-Z])tw(?![a-zA-Z])", re.IGNORECASE), "🇹🇼", "TW"),
+    (re.compile(r"日本|东京|東京|大阪|名古屋|福冈|福岡|札幌|埼玉|冲绳|沖繩|japan|tokyo|osaka|(?<![a-zA-Z])jp(?![a-zA-Z])", re.IGNORECASE), "🇯🇵", "JP"),
+    (re.compile(r"新加坡|狮城|獅城|singapore|(?<![a-zA-Z])sg(?![a-zA-Z])", re.IGNORECASE), "🇸🇬", "SG"),
+    (re.compile(r"韩国|韓國|首尔|首爾|春川|korea|seoul|(?<![a-zA-Z])kr(?![a-zA-Z])", re.IGNORECASE), "🇰🇷", "KR"),
+    (re.compile(r"美国|美國|洛杉矶|洛杉磯|圣何塞|聖何塞|西雅图|西雅圖|硅谷|纽约|紐約|达拉斯|芝加哥|united\s*states|america|(?<![a-zA-Z])us(?![a-zA-Z])", re.IGNORECASE), "🇺🇸", "US"),
+    (re.compile(r"英国|英國|伦敦|倫敦|united\s*kingdom|(?<![a-zA-Z])uk(?![a-zA-Z])", re.IGNORECASE), "🇬🇧", "UK"),
+    (re.compile(r"德国|德國|法兰克福|法蘭克福|germany|frankfurt|(?<![a-zA-Z])de(?![a-zA-Z])", re.IGNORECASE), "🇩🇪", "DE"),
+    (re.compile(r"荷兰|荷蘭|阿姆斯特丹|netherlands|(?<![a-zA-Z])nl(?![a-zA-Z])", re.IGNORECASE), "🇳🇱", "NL"),
+    (re.compile(r"马来西亚|馬來西亞|吉隆坡|malaysia|(?<![a-zA-Z])my(?![a-zA-Z])", re.IGNORECASE), "🇲🇾", "MY"),
+]
+FLAG_EMOJI_RE = re.compile(r"[\U0001F1E6-\U0001F1FF]{2}")
+LX_STRIP_MULT_RE = re.compile(r"新加坡|狮城|獅城|singapore|(?<![a-zA-Z])sg(?![a-zA-Z])|🇸🇬|日本|东京|東京|大阪|名古屋|福冈|福岡|札幌|埼玉|冲绳|沖繩|japan|tokyo|osaka|(?<![a-zA-Z])jp(?![a-zA-Z])|🇯🇵", re.IGNORECASE)
+LX_DROP_TAGS = {"BGP", "CUCM", "CMCU", "CTCUCM", "CTCU"}
+LX_STREAM_RE = re.compile(r"流媒体|流媒體|解锁|解鎖|🎬", re.IGNORECASE)
+LX_MULT_SEG_RE = re.compile(r"^[(\[【]?\s*(?:(\d+(?:\.\d+)?)\s*(?:[xX×]|倍率?)|[xX×]\s*(\d+(?:\.\d+)?))\s*[)\]】]?$")
+LX_MULT_BRACKET_RE = re.compile(r"[\s\-_]*[(\[【]\s*(?:(\d+(?:\.\d+)?)\s*(?:[xX×]|倍率?)|[xX×]\s*(\d+(?:\.\d+)?))\s*[)\]】]")
+LX_MULT_INLINE_RE = re.compile(r"(?:^|[\s\-_])(?:(\d+(?:\.\d+)?)\s*(?:[xX×]|倍率?)|[xX×]\s*(\d+(?:\.\d+)?))(?=$|[\s\-_])")
+LX_NUM_RE = re.compile(r"(?<![\d.xX×vV(])(\d{1,3})(?:\s*号)?(?![\d.xX×倍GMKk)])")
+LX_COUNTRY_CANONICAL = [
+    (re.compile(r"香港|hong\s*kong|(?<![a-zA-Z])hk(?![a-zA-Z])", re.IGNORECASE), "🇭🇰", "香港", None),
+    (re.compile(r"[台臺][湾灣]|台北|臺北|新北|高雄|台中|臺中|台南|臺南|桃园|桃園|彰化|新竹|基隆|嘉义|嘉義|taiwan|(?<![a-zA-Z])tw(?![a-zA-Z])", re.IGNORECASE), "🇹🇼", "台湾", re.compile(r"台北|臺北|新北|高雄|台中|臺中|台南|臺南|桃园|桃園|彰化|新竹|基隆|嘉义|嘉義")),
+    (re.compile(r"日本|东京|東京|大阪|名古屋|福冈|福岡|札幌|埼玉|冲绳|沖繩|japan|tokyo|osaka|(?<![a-zA-Z])jp(?![a-zA-Z])", re.IGNORECASE), "🇯🇵", "日本", re.compile(r"东京|東京|大阪|名古屋|福冈|福岡|札幌|埼玉|冲绳|沖繩")),
+    (re.compile(r"新加坡|狮城|獅城|singapore|(?<![a-zA-Z])sg(?![a-zA-Z])", re.IGNORECASE), "🇸🇬", "新加坡", re.compile(r"狮城|獅城")),
+    (re.compile(r"美国|美國|洛杉矶|洛杉磯|圣何塞|聖何塞|西雅图|西雅圖|硅谷|纽约|紐約|达拉斯|芝加哥|凤凰城|亚特兰大|迈阿密|华盛顿|united\s*states|america|(?<![a-zA-Z])us(?![a-zA-Z])", re.IGNORECASE), "🇺🇸", "美国", re.compile(r"洛杉矶|洛杉磯|圣何塞|聖何塞|西雅图|西雅圖|硅谷|纽约|紐約|达拉斯|芝加哥|凤凰城|亚特兰大|迈阿密|华盛顿")),
+    (re.compile(r"英国|英國|伦敦|倫敦|曼彻斯特|united\s*kingdom|(?<![a-zA-Z])uk(?![a-zA-Z])", re.IGNORECASE), "🇬🇧", "英国", re.compile(r"伦敦|倫敦|曼彻斯特")),
+    (re.compile(r"韩国|韓國|首尔|首爾|春川|釜山|korea|seoul|(?<![a-zA-Z])kr(?![a-zA-Z])", re.IGNORECASE), "🇰🇷", "韩国", re.compile(r"首尔|首爾|春川|釜山")),
+    (re.compile(r"德国|德國|法兰克福|法蘭克福|柏林|germany|frankfurt|(?<![a-zA-Z])de(?![a-zA-Z])", re.IGNORECASE), "🇩🇪", "德国", re.compile(r"法兰克福|法蘭克福|柏林")),
+    (re.compile(r"荷兰|荷蘭|阿姆斯特丹|netherlands|(?<![a-zA-Z])nl(?![a-zA-Z])", re.IGNORECASE), "🇳🇱", "荷兰", re.compile(r"阿姆斯特丹")),
+    (re.compile(r"马来西亚|馬來西亞|吉隆坡|malaysia|(?<![a-zA-Z])my(?![a-zA-Z])", re.IGNORECASE), "🇲🇾", "马来西亚", re.compile(r"吉隆坡")),
+    (re.compile(r"法国|法國|巴黎|马赛|france|paris|(?<![a-zA-Z])fr(?![a-zA-Z])", re.IGNORECASE), "🇫🇷", "法国", re.compile(r"巴黎|马赛")),
+    (re.compile(r"加拿大|多伦多|温哥华|蒙特利尔|canada|(?<![a-zA-Z])ca(?![a-zA-Z])", re.IGNORECASE), "🇨🇦", "加拿大", re.compile(r"多伦多|温哥华|蒙特利尔")),
+    (re.compile(r"澳大利亚|澳洲|悉尼|墨尔本|australia|(?<![a-zA-Z])au(?![a-zA-Z])", re.IGNORECASE), "🇦🇺", "澳大利亚", re.compile(r"悉尼|墨尔本")),
+    (re.compile(r"越南|胡志明|河内|vietnam|(?<![a-zA-Z])vn(?![a-zA-Z])", re.IGNORECASE), "🇻🇳", "越南", re.compile(r"胡志明|河内")),
+    (re.compile(r"泰国|泰國|曼谷|thailand|(?<![a-zA-Z])th(?![a-zA-Z])", re.IGNORECASE), "🇹🇭", "泰国", re.compile(r"曼谷")),
+    (re.compile(r"印度|孟买|新德里|india|(?<![a-zA-Z])in(?![a-zA-Z])", re.IGNORECASE), "🇮🇳", "印度", re.compile(r"孟买|新德里")),
+    (re.compile(r"俄罗斯|俄羅斯|莫斯科|圣彼得堡|russia|(?<![a-zA-Z])ru(?![a-zA-Z])", re.IGNORECASE), "🇷🇺", "俄罗斯", re.compile(r"莫斯科|圣彼得堡")),
+    (re.compile(r"土耳其|伊斯坦布尔|turkey|(?<![a-zA-Z])tr(?![a-zA-Z])", re.IGNORECASE), "🇹🇷", "土耳其", re.compile(r"伊斯坦布尔")),
+]
+
+
 def normalize_region_flags(name: str) -> str:
     s = str(name or "")
     if not s:
         return s
-    s = re.sub(r"(?:中国|中國)\s*(?=香港|[台臺][湾灣]|台北|臺北|高雄|新北|hong\s*kong|taiwan)", "", s, flags=re.IGNORECASE)
-    is_hk = bool(re.search(r"香港|hong\s*kong|\bhk\b", s, re.IGNORECASE))
-    is_tw = bool(re.search(r"[台臺][湾灣]|台北|臺北|新北|高雄|taiwan|\btw\b", s, re.IGNORECASE))
-    if is_hk:
-        s = re.sub(r"🇨🇳\s*", "🇭🇰", s)
-        s = re.sub(r"(🇭🇰\s*){2,}", "🇭🇰", s)
-        if not re.search(r"[\U0001F1E6-\U0001F1FF]{2}", s):
-            s = "🇭🇰 " + s.lstrip()
-    elif is_tw:
-        s = re.sub(r"🇨🇳\s*", "🇹🇼", s)
-        s = re.sub(r"(🇹🇼\s*){2,}", "🇹🇼", s)
-        if not re.search(r"[\U0001F1E6-\U0001F1FF]{2}", s):
-            s = "🇹🇼 " + s.lstrip()
+    s = re.sub(r"(?:中国|中國)[\s\-·|]*(?=香港|[台臺][湾灣]|台北|臺北|高雄|新北|台中|臺中|台南|臺南|桃园|桃園|彰化|新竹|基隆|嘉义|嘉義|hong\s*kong|taiwan|(?<![a-zA-Z])(?:hk|tw)(?![a-zA-Z]))", "", s, flags=re.IGNORECASE)
+    matched = [(flag, code) for rx, flag, code in REGION_FLAG_RULES if rx.search(s)]
+    if not matched:
+        return re.sub(r"\s{2,}", " ", s).strip()
+    has_hk = any(c == "HK" for _, c in matched)
+    has_tw = any(c == "TW" for _, c in matched)
+    if len(matched) == 1:
+        target_flag = matched[0][0]
+        if has_hk or has_tw:
+            s = re.sub(r"^(?:中国|中國)[\s\-·|]*", "", s)
+        if FLAG_EMOJI_RE.search(s):
+            s = FLAG_EMOJI_RE.sub(target_flag, s)
+            s = re.sub(rf"(?:{re.escape(target_flag)}\s*){{2,}}", f"{target_flag} ", s)
+        else:
+            s = f"{target_flag} " + s.lstrip()
+    else:
+        if has_hk and not has_tw:
+            s = re.sub(r"🇨🇳\s*", "🇭🇰", s)
+        elif has_tw and not has_hk:
+            s = re.sub(r"🇨🇳\s*", "🇹🇼", s)
     return re.sub(r"\s{2,}", " ", s).strip()
 
 
 # ── HAI BỘ QUY TẮC CHUẨN HÓA TÊN NODE RIÊNG BIỆT (LIANGXIN & DJJC) ───────────
-# v2.6 — 2026-11-06 21:10 (UTC+7) — Đồng bộ clean_liangxin_node với worker.js và sửa lỗi _pad_dj_num ("0" + num)
-def clean_liangxin_node(raw_name: str) -> str:
+# v2.8 — Đồng bộ clean_liangxin_node với worker.js: gọn 1 dòng giữ tuyến, 流媒体 → 🎬, bỏ |BGP/ISP/thành phố thừa, đánh số nối liền 3 chữ số
+def clean_liangxin_node(raw_name: str, group_counters: dict | None = None) -> str:
     """
     Quy tắc độc lập Liangxin (khớp 100% cleanLiangxinNode trên worker.js):
-    1. Đổi cờ HK/TW triệt để (🇭🇰香港, 🇹🇼台湾, không dính 🇨🇳/中国)
-    2. Lọc bỏ ISP: CUCM, CTCU, CMCU, CTCUCM
-    3. Giữ nguyên số thứ tự 2 chữ số gốc (01..08) và hệ số nhân (0.5x, 0.1x...)
-    4. Hậu tố: - VPNTrinhHg
+    <Cờ> <Quốc gia> [Tuyến] <STT 3 chữ số> [🎬] [Hệ số] - VPNTrinhHg
+    - Bỏ BGP + ISP (CUCM, CTCU, CMCU, CTCUCM)
+    - Đổi 流媒体/流媒體/解锁/解鎖 → 🎬
+    - Xóa hệ số nhân riêng trên SG/JP; các nước khác giữ chuẩn <số>x
+    - Bỏ thành phố thừa khi khớp từ điển nước; nước/tuyến mới vẫn giữ nguyên
+    - Đánh số nối liền 3 chữ số theo cụm khi truyền group_counters (idempotent)
     """
     if not raw_name: return "Liangxin - VPNTrinhHg"
     try:
-        s = re.sub(r"\s*-\s*VPNTrinhHg$", "", raw_name.strip()).strip()
+        s = re.sub(r"\s*-\s*VPNTrinhHg(?:\s*\(\d+\))?$", "", raw_name.strip()).strip()
         s = normalize_region_flags(s)
-        parts = [p.strip() for p in s.split("|") if p.strip()]
-        clean_parts = [p for p in parts if p.upper() not in ISP_DROP_KEYWORDS]
-        s = "|".join(clean_parts) if clean_parts else s
-        return f"{normalize_region_flags(s)} - VPNTrinhHg"
+        is_sg_or_jp = bool(LX_STRIP_MULT_RE.search(s))
+        has_stream = False
+        mult = ""
+        kept_parts = []
+
+        for raw_part in s.split("|"):
+            p = raw_part.strip()
+            if not p or p.upper() in LX_DROP_TAGS:
+                continue
+            if LX_STREAM_RE.search(p):
+                has_stream = True
+                p = re.sub(r"\s{2,}", " ", LX_STREAM_RE.sub(" ", p)).strip()
+            if not p or p.upper() in LX_DROP_TAGS:
+                continue
+
+            m_seg = LX_MULT_SEG_RE.match(p)
+            if m_seg:
+                val = m_seg.group(1) or m_seg.group(2)
+                if not is_sg_or_jp and not mult and val:
+                    mult = f"{val}x"
+                continue
+
+            def _pick_bracket_mult(m):
+                nonlocal mult
+                val = m.group(1) or m.group(2)
+                if not is_sg_or_jp and not mult and val:
+                    mult = f"{val}x"
+                return ""
+
+            def _pick_inline_mult(m):
+                nonlocal mult
+                val = m.group(1) or m.group(2)
+                if not is_sg_or_jp and not mult and val:
+                    mult = f"{val}x"
+                return " "
+
+            p = LX_MULT_BRACKET_RE.sub(_pick_bracket_mult, p)
+            p = LX_MULT_INLINE_RE.sub(_pick_inline_mult, p)
+            p = re.sub(r"^[\s\-_]+|[\s\-_]+$", "", p)
+            p = re.sub(r"\s{2,}", " ", p).strip()
+            if p:
+                kept_parts.append(p)
+
+        core = re.sub(r"\s{2,}", " ", " ".join(kept_parts)).strip()
+        if not core:
+            fb = normalize_region_flags(re.sub(r"\s*-\s*VPNTrinhHg(?:\s*\(\d+\))?$", "", raw_name.strip()).strip())
+            return f"{fb} - VPNTrinhHg" if fb else "Liangxin - VPNTrinhHg"
+
+        num_match = LX_NUM_RE.search(core)
+        orig_num = num_match.group(1) if num_match else ""
+        if num_match:
+            core = LX_NUM_RE.sub(" ", core, count=1)
+            core = re.sub(r"^[\s\-_]+|[\s\-_]+$", "", core)
+            core = re.sub(r"\s{2,}", " ", core).strip()
+
+        matched_countries = [entry for entry in LX_COUNTRY_CANONICAL if entry[0].search(core)]
+        flag_head_match = re.match(r"^([\U0001F1E6-\U0001F1FF]{2})\s*(.*)$", core)
+        base_label = core
+        has_flag = bool(flag_head_match)
+
+        if len(matched_countries) == 1:
+            country_re, target_flag, canon_name, city_re = matched_countries[0]
+            has_flag = True
+            rest = FLAG_EMOJI_RE.sub(" ", core)
+            rest = country_re.sub(" ", rest)
+            if city_re is not None:
+                rest = city_re.sub(" ", rest)
+            rest = re.sub(r"^[\s\-_·]+|[\s\-_·]+$", "", rest)
+            rest = re.sub(r"\s{2,}", " ", rest).strip()
+            base_label = f"{target_flag} {canon_name}{rest}" if rest else f"{target_flag} {canon_name}"
+        elif flag_head_match:
+            f = flag_head_match.group(1)
+            r = re.sub(r"^[\s\-_·]+|[\s\-_·]+$", "", flag_head_match.group(2))
+            r = re.sub(r"\s{2,}", " ", r).strip()
+            base_label = f"{f} {r}" if r else f
+
+        badges = " ".join(x for x in ("🎬" if has_stream else "", mult) if x)
+        num_str = ""
+        if isinstance(group_counters, dict):
+            if orig_num or has_flag:
+                group_key = f"{base_label}|{badges}"
+                group_counters[group_key] = group_counters.get(group_key, 0) + 1
+                num_str = str(group_counters[group_key]).zfill(3)
+        elif orig_num:
+            num_str = orig_num.zfill(3)
+
+        final_body = re.sub(r"\s{2,}", " ", " ".join(x for x in (base_label, num_str, badges) if x)).strip()
+        return f"{final_body} - VPNTrinhHg"
     except Exception:
         fallback = normalize_region_flags(raw_name.strip())
         return fallback if "VPNTrinhHg" in fallback else f"{fallback} - VPNTrinhHg"
-
 
 def clean_djjc_node(raw_name: str) -> str:
     if not raw_name: return "DJJC - VPNTrinhHg"
@@ -1543,6 +1712,10 @@ def clean_djjc_node(raw_name: str) -> str:
         fallback = normalize_region_flags(raw_name.strip())
         return fallback if "VPNTrinhHg" in fallback else f"{fallback} - VPNTrinhHg"
 
+def is_kitty_source(s: str) -> bool:
+    s = str(s or "").lower()
+    return "kitty" in s or s == "kt" or "oosaka" in s or bool(re.search(r"tohno-\d+\.top", s))
+
 def clean_kitty_node(raw_name: str) -> str:
     if not raw_name: return "Kitty - VPNTrinhHg"
     try:
@@ -1552,9 +1725,7 @@ def clean_kitty_node(raw_name: str) -> str:
             m = re.search(pattern, s, re.IGNORECASE)
             if m:
                 num = m.group(2)
-                flag_match = re.search(r"[\U0001F1E6-\U0001F1FF]{2}", s)
-                flag = flag_match.group(0) if (flag_match and flag_match.group(0) != "🇨🇳") else default_flag
-                return f"{flag} VIP {cn} {num} - VPNTrinhHg"
+                return f"{default_flag} VIP {cn} {num} - VPNTrinhHg"
         fallback = normalize_region_flags(raw_name.strip())
         return fallback if "VPNTrinhHg" in fallback else f"{fallback} - VPNTrinhHg"
     except Exception:
@@ -1593,6 +1764,7 @@ def process_b64(raw_b64: str, provider_name: str, hy2_pin_cache: dict | None = N
     proxy_list = []
     hy2_line_refs = []
     seen_names = {}
+    lx_counters = {}
     new_b64_lines = [INFO_VLESS_PREFIX + urllib.parse.quote(n, safe="") for n in INFO_NODES]
     raw_custom_singbox = ""
 
@@ -1614,10 +1786,10 @@ def process_b64(raw_b64: str, provider_name: str, hy2_pin_cache: dict | None = N
                 if is_spam_node(old_name): continue
                 if ob.get("server") in ("127.0.0.1", "1.1.1.1"): continue
 
-                if "kitty" in p_lower or p_lower == "kt" or "tohno-1.top" in p_lower or "oosaka" in p_lower:
+                if is_kitty_source(p_lower):
                     new_name = clean_kitty_node(old_name)
                 elif "liangxin" in p_lower or p_lower == "lx" or "7777699.xyz" in p_lower:
-                    new_name = clean_liangxin_node(old_name)
+                    new_name = clean_liangxin_node(old_name, lx_counters)
                 elif "djjc" in p_lower or p_lower == "dj":
                     new_name = clean_djjc_node(old_name)
                 else:
@@ -1813,10 +1985,10 @@ def process_b64(raw_b64: str, provider_name: str, hy2_pin_cache: dict | None = N
                 if not isinstance(px, dict): continue
                 old_name = str(px.get("name") or "")
                 if is_spam_node(old_name) or px.get("server") in ("127.0.0.1", "1.1.1.1"): continue
-                if "kitty" in p_lower or p_lower == "kt" or "tohno-1.top" in p_lower or "oosaka" in p_lower:
+                if is_kitty_source(p_lower):
                     new_name = clean_kitty_node(old_name)
                 elif "liangxin" in p_lower or p_lower == "lx" or "7777699.xyz" in p_lower:
-                    new_name = clean_liangxin_node(old_name)
+                    new_name = clean_liangxin_node(old_name, lx_counters)
                 elif "djjc" in p_lower or p_lower == "dj":
                     new_name = clean_djjc_node(old_name)
                 else:
@@ -1850,10 +2022,10 @@ def process_b64(raw_b64: str, provider_name: str, hy2_pin_cache: dict | None = N
 
             # v2.6 — 2026-11-06 21:10 (UTC+7) — Nhận diện nguồn Liangxin mới (7777699.xyz / OwO), đọc provider metadata và hỗ trợ ?hg=
             p_lower = provider_name.lower()
-            if "kitty" in p_lower or p_lower == "kt" or "tohno-1.top" in p_lower or "oosaka" in p_lower:
+            if is_kitty_source(p_lower):
                 new_name = clean_kitty_node(old_name)
             elif "liangxin" in p_lower or p_lower == "lx" or "7777699.xyz" in p_lower:
-                new_name = clean_liangxin_node(old_name)
+                new_name = clean_liangxin_node(old_name, lx_counters)
             elif "djjc" in p_lower or p_lower == "dj":
                 new_name = clean_djjc_node(old_name)
             else:
@@ -1886,7 +2058,7 @@ def process_b64(raw_b64: str, provider_name: str, hy2_pin_cache: dict | None = N
     new_b64 = base64.b64encode("\n".join(new_b64_lines).encode("utf-8")).decode("ascii")
     print(f"  Parsed {len(proxy_list)} real proxies")
     p_low = provider_name.lower()
-    if "kitty" in p_low or p_low == "kt" or "tohno-1.top" in p_low or "oosaka" in p_low:
+    if is_kitty_source(p_low):
         mode = "kitty"
     elif "liangxin" in p_low or p_low == "lx" or "7777699.xyz" in p_low:
         mode = "liangxin"
@@ -2034,7 +2206,7 @@ def update_all():
         elif saved_p in ("dj", "djjc"):
             provider = "DJJC"
         # Ưu tiên 2: Tự động nhận diện theo URL khi chưa có saved_p
-        elif "tohno-1.top" in u_low or "oosaka" in u_low or "kitty" in u_low:
+        elif is_kitty_source(u_low):
             provider = "Kitty"
         elif "liangxin" in u_low or "7777699.xyz" in u_low or "owo=" in u_low or "/api/v1/owo" in u_low:
             provider = "Liangxin"
